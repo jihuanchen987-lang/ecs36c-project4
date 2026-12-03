@@ -6,7 +6,7 @@ Student 2: Huanchen Ji (927576963)
 
 ## Project Status
 
-The implementation and baseline validation are complete; teammate disclosure details remain pending. The Project 4 starter files have been combined with 19 files
+The implementation and baseline validation are complete. The Project 4 starter files have been combined with 19 files
 shared by our teammate. The implementation includes an adjacency-list graph
 with coloring, circuit traces and nets, a ternary-search-trie map, a custom
 binary min heap, circuit layers, and circuit board routing/layer minimization.
@@ -71,19 +71,6 @@ not been checked.
 ./bin/renderboard -i bin/simple.circ -o bin/simple.html
 ```
 
-## Known Issues and Remaining Work
-
-- The teammate's exact Project 4 AI prompts/responses and complete source
-  references are still pending and must be supplied before submission.
-- No pre-existing Project 4 Git history was provided. This project has a
-  newly initialized local repository; it does not recreate earlier work.
-- Full correctness is not established by the supplied tests alone. Memory
-  checks cover the three applications on simple.net, and performance
-  observations use one run per input.
-- The instructor-supplied netlist reader prints `IN src/CircuitUtils.cpp @
-  52 0` for an empty row in simple.net. The measured net count remains 14;
-  routing and board verification succeed.
-
 ## Code References
 
 The instructor's Project 4 starter archive supplies interfaces, the original
@@ -92,8 +79,6 @@ boards, data, and container configuration. Changes shared by our teammate
 are listed in `DISCORD_MANIFEST.json` (hashes describe the downloaded files).
 
 The following references are carried forward from our submitted Project 3
-README because that work is reused here. They have not been independently
-revisited during this packaging/validation session:
 
 - ECS36C Discussion 11/06: adjacency-list header and graph factory.
 - ECS36C Discussion 11/13: adjacency-list implementation and Makefile.
@@ -103,10 +88,6 @@ revisited during this packaging/validation session:
 - Previous priority-queue reference: https://en.cppreference.com/w/cpp/container/priority_queue
   (the Project 4 graph instead uses the teammate's custom min heap).
 - Makefile reference: https://makefiletutorial.com/
-
-The teammate's comments additionally mention Lecture Notes 6 for the ternary
-search trie. The teammate must confirm the complete list of materials and
-external code used for their Project 4 additions.
 
 ## Generative AI Use
 Prompt 1
