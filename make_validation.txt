@@ -1,0 +1,961 @@
+mkdir -p ./bin
+mkdir -p ./obj
+mkdir -p ./tests/bin
+mkdir -p ./tests/obj
+mkdir -p ./tests/htmlconv
+./tests/bin/testgraph
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 14 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 14 tests from GraphInterfaceTest/0, where TypeParam = CAdjacencyListGraph
+[ RUN      ] GraphInterfaceTest/0.EmptyGraph
+[       OK ] GraphInterfaceTest/0.EmptyGraph (3 ms)
+[ RUN      ] GraphInterfaceTest/0.GraphWithIsolatedVertices
+[       OK ] GraphInterfaceTest/0.GraphWithIsolatedVertices (0 ms)
+[ RUN      ] GraphInterfaceTest/0.VertexTagsMatchCreationVector
+[       OK ] GraphInterfaceTest/0.VertexTagsMatchCreationVector (0 ms)
+[ RUN      ] GraphInterfaceTest/0.DirectedEdgeQueriesAndWeights
+[       OK ] GraphInterfaceTest/0.DirectedEdgeQueriesAndWeights (0 ms)
+[ RUN      ] GraphInterfaceTest/0.NeighborQueriesReturnAdjacentVertices
+[       OK ] GraphInterfaceTest/0.NeighborQueriesReturnAdjacentVertices (0 ms)
+[ RUN      ] GraphInterfaceTest/0.BreadthFirstSearchUnweightedReportsDepthAndParent
+[       OK ] GraphInterfaceTest/0.BreadthFirstSearchUnweightedReportsDepthAndParent (0 ms)
+[ RUN      ] GraphInterfaceTest/0.BreadthFirstSearchUnweightedSkipNeighbors
+[       OK ] GraphInterfaceTest/0.BreadthFirstSearchUnweightedSkipNeighbors (0 ms)
+[ RUN      ] GraphInterfaceTest/0.BreadthFirstSearchUnweightedStopTerminates
+[       OK ] GraphInterfaceTest/0.BreadthFirstSearchUnweightedStopTerminates (0 ms)
+[ RUN      ] GraphInterfaceTest/0.DepthFirstSearchVisitsReachableVerticesOnce
+[       OK ] GraphInterfaceTest/0.DepthFirstSearchVisitsReachableVerticesOnce (0 ms)
+[ RUN      ] GraphInterfaceTest/0.DepthFirstSearchStopTerminates
+[       OK ] GraphInterfaceTest/0.DepthFirstSearchStopTerminates (0 ms)
+[ RUN      ] GraphInterfaceTest/0.BreadthFirstSearchWeightedReportsShortestDistances
+[       OK ] GraphInterfaceTest/0.BreadthFirstSearchWeightedReportsShortestDistances (0 ms)
+[ RUN      ] GraphInterfaceTest/0.BreadthFirstSearchWeightedFailsOnNegativeEdgeWeight
+[       OK ] GraphInterfaceTest/0.BreadthFirstSearchWeightedFailsOnNegativeEdgeWeight (0 ms)
+[ RUN      ] GraphInterfaceTest/0.ForEachVisitsEveryVertexIncludingDisconnectedOnes
+[       OK ] GraphInterfaceTest/0.ForEachVisitsEveryVertexIncludingDisconnectedOnes (0 ms)
+[ RUN      ] GraphInterfaceTest/0.ForEachStopReturnsFailure
+[       OK ] GraphInterfaceTest/0.ForEachStopReturnsFailure (0 ms)
+[----------] 14 tests from GraphInterfaceTest/0 (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 14 tests from 1 test suite ran. (5 ms total)
+[  PASSED  ] 14 tests.
+./tests/bin/testmutablegraph
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 22 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 22 tests from MutableGraphInterfaceTest/0, where TypeParam = CAdjacencyListGraph
+[ RUN      ] MutableGraphInterfaceTest/0.AddVertexIncreasesVertexCount
+[       OK ] MutableGraphInterfaceTest/0.AddVertexIncreasesVertexCount (7 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.RemoveVertexDecreasesVertexCount
+[       OK ] MutableGraphInterfaceTest/0.RemoveVertexDecreasesVertexCount (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.RemoveVertexRemovesIncidentEdges
+[       OK ] MutableGraphInterfaceTest/0.RemoveVertexRemovesIncidentEdges (1 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.RemoveInvalidVertexFails
+[       OK ] MutableGraphInterfaceTest/0.RemoveInvalidVertexFails (1 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.SetVertexTagUpdatesTag
+[       OK ] MutableGraphInterfaceTest/0.SetVertexTagUpdatesTag (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.SetVertexTagAllowsSameTag
+[       OK ] MutableGraphInterfaceTest/0.SetVertexTagAllowsSameTag (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.SetVertexTagInvalidVertexFails
+[       OK ] MutableGraphInterfaceTest/0.SetVertexTagInvalidVertexFails (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.AddDirectedEdge
+[       OK ] MutableGraphInterfaceTest/0.AddDirectedEdge (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.AddBidirectionalEdge
+[       OK ] MutableGraphInterfaceTest/0.AddBidirectionalEdge (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.AddEdgeWithInvalidVertexFails
+[       OK ] MutableGraphInterfaceTest/0.AddEdgeWithInvalidVertexFails (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.RemoveDirectedEdge
+[       OK ] MutableGraphInterfaceTest/0.RemoveDirectedEdge (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.RemoveNonexistentEdgeFails
+[       OK ] MutableGraphInterfaceTest/0.RemoveNonexistentEdgeFails (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.SetEdgeWeightUpdatesWeight
+[       OK ] MutableGraphInterfaceTest/0.SetEdgeWeightUpdatesWeight (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.SetEdgeWeightInvalidEdgeFails
+[       OK ] MutableGraphInterfaceTest/0.SetEdgeWeightInvalidEdgeFails (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.SetEdgeWeightDoesNotChangeEdgeCount
+[       OK ] MutableGraphInterfaceTest/0.SetEdgeWeightDoesNotChangeEdgeCount (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.ColorVerticesSingleVertex
+[       OK ] MutableGraphInterfaceTest/0.ColorVerticesSingleVertex (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.ColorVerticesSimpleEdge
+[       OK ] MutableGraphInterfaceTest/0.ColorVerticesSimpleEdge (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.ColorVerticesTriangle
+[       OK ] MutableGraphInterfaceTest/0.ColorVerticesTriangle (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.ColorVerticesTriangleWithInsufficientColors
+[       OK ] MutableGraphInterfaceTest/0.ColorVerticesTriangleWithInsufficientColors (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.ColorVerticesZeroColors
+[       OK ] MutableGraphInterfaceTest/0.ColorVerticesZeroColors (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.ColorVerticesDisconnectedGraph
+[       OK ] MutableGraphInterfaceTest/0.ColorVerticesDisconnectedGraph (0 ms)
+[ RUN      ] MutableGraphInterfaceTest/0.ColorVerticesStartingVertexChangesOrder
+[       OK ] MutableGraphInterfaceTest/0.ColorVerticesStartingVertexChangesOrder (0 ms)
+[----------] 22 tests from MutableGraphInterfaceTest/0 (12 ms total)
+
+[----------] Global test environment tear-down
+[==========] 22 tests from 1 test suite ran. (13 ms total)
+[  PASSED  ] 22 tests.
+./tests/bin/testgridgraph
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 37 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 37 tests from GridGraphInterfaceTest/0, where TypeParam = CMyImplGridGraph
+[ RUN      ] GridGraphInterfaceTest/0.DimensionsDetermineVertexCount
+[       OK ] GridGraphInterfaceTest/0.DimensionsDetermineVertexCount (3 ms)
+[ RUN      ] GridGraphInterfaceTest/0.ZeroWidthGridHasNoVertices
+[       OK ] GridGraphInterfaceTest/0.ZeroWidthGridHasNoVertices (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.ZeroHeightGridHasNoVertices
+[       OK ] GridGraphInterfaceTest/0.ZeroHeightGridHasNoVertices (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.EveryValidCoordinateMapsToAVertex
+[       OK ] GridGraphInterfaceTest/0.EveryValidCoordinateMapsToAVertex (1 ms)
+[ RUN      ] GridGraphInterfaceTest/0.CoordinateOverloadsAgree
+[       OK ] GridGraphInterfaceTest/0.CoordinateOverloadsAgree (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.OutOfBoundsCoordinatesReturnInvalidID
+[       OK ] GridGraphInterfaceTest/0.OutOfBoundsCoordinatesReturnInvalidID (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.VertexLocationsRoundTrip
+[       OK ] GridGraphInterfaceTest/0.VertexLocationsRoundTrip (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.InvalidVertexHasNoLocation
+[       OK ] GridGraphInterfaceTest/0.InvalidVertexHasNoLocation (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.DirectionBitsAreDistinct
+[       OK ] GridGraphInterfaceTest/0.DirectionBitsAreDistinct (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.DefaultPatternEnablesAllDirections
+[       OK ] GridGraphInterfaceTest/0.DefaultPatternEnablesAllDirections (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.CornerMaskExcludesOutOfBoundsDirections
+[       OK ] GridGraphInterfaceTest/0.CornerMaskExcludesOutOfBoundsDirections (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.EdgeMaskExcludesOutOfBoundsDirections
+[       OK ] GridGraphInterfaceTest/0.EdgeMaskExcludesOutOfBoundsDirections (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.InteriorMaskAllowsAllDirections
+[       OK ] GridGraphInterfaceTest/0.InteriorMaskAllowsAllDirections (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.SingleCellHasNoConnections
+[       OK ] GridGraphInterfaceTest/0.SingleCellHasNoConnections (4 ms)
+[ RUN      ] GridGraphInterfaceTest/0.PatternSelectsMaskByParity
+[       OK ] GridGraphInterfaceTest/0.PatternSelectsMaskByParity (4 ms)
+[ RUN      ] GridGraphInterfaceTest/0.SetGridConnectionPatternUpdatesDefaultMasks
+[       OK ] GridGraphInterfaceTest/0.SetGridConnectionPatternUpdatesDefaultMasks (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.SetVertexConnectionMaskOverridesPattern
+[       OK ] GridGraphInterfaceTest/0.SetVertexConnectionMaskOverridesPattern (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.PerVertexOverrideSurvivesPatternChange
+[       OK ] GridGraphInterfaceTest/0.PerVertexOverrideSurvivesPatternChange (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.ClearVertexConnectionMaskRestoresPattern
+[       OK ] GridGraphInterfaceTest/0.ClearVertexConnectionMaskRestoresPattern (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.BoundaryFilteringAppliesToOverride
+[       OK ] GridGraphInterfaceTest/0.BoundaryFilteringAppliesToOverride (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.InvalidVertexMaskMutationFails
+[       OK ] GridGraphInterfaceTest/0.InvalidVertexMaskMutationFails (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.EveryGridVertexHasAReadableTag
+[       OK ] GridGraphInterfaceTest/0.EveryGridVertexHasAReadableTag (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.NeighborQueriesMatchEffectiveMasks
+[       OK ] GridGraphInterfaceTest/0.NeighborQueriesMatchEffectiveMasks (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.EdgeExistenceMatchesMasks
+[       OK ] GridGraphInterfaceTest/0.EdgeExistenceMatchesMasks (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.EdgeWeightsMatchDirection
+[       OK ] GridGraphInterfaceTest/0.EdgeWeightsMatchDirection (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.EdgeCountMatchesMaskDefinedEdges
+[       OK ] GridGraphInterfaceTest/0.EdgeCountMatchesMaskDefinedEdges (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.DirectedConnectionsNeedNotBeReciprocal
+[       OK ] GridGraphInterfaceTest/0.DirectedConnectionsNeedNotBeReciprocal (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.BreadthFirstSearchVisitsReachableVertices
+[       OK ] GridGraphInterfaceTest/0.BreadthFirstSearchVisitsReachableVertices (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.BreadthFirstSearchReportsDepthAndParent
+[       OK ] GridGraphInterfaceTest/0.BreadthFirstSearchReportsDepthAndParent (1 ms)
+[ RUN      ] GridGraphInterfaceTest/0.BreadthFirstSearchSkipNeighbors
+[       OK ] GridGraphInterfaceTest/0.BreadthFirstSearchSkipNeighbors (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.BreadthFirstSearchStopStopsTraversal
+[       OK ] GridGraphInterfaceTest/0.BreadthFirstSearchStopStopsTraversal (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.DepthFirstSearchVisitsReachableVerticesOnce
+[       OK ] GridGraphInterfaceTest/0.DepthFirstSearchVisitsReachableVerticesOnce (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.DepthFirstSearchStopStopsTraversal
+[       OK ] GridGraphInterfaceTest/0.DepthFirstSearchStopStopsTraversal (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.WeightedSearchReportsDistances
+IN tests/src/GridGraphTest.cpp @ 1008
+IN tests/src/GridGraphTest.cpp @ 1010 9
+IN tests/src/GridGraphTest.cpp @ 1012
+IN tests/src/GridGraphTest.cpp @ 1014
+[       OK ] GridGraphInterfaceTest/0.WeightedSearchReportsDistances (2 ms)
+[ RUN      ] GridGraphInterfaceTest/0.WeightedSearchUsesDiagonalWeights
+[       OK ] GridGraphInterfaceTest/0.WeightedSearchUsesDiagonalWeights (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.ForEachVisitsEveryVertexOnce
+[       OK ] GridGraphInterfaceTest/0.ForEachVisitsEveryVertexOnce (0 ms)
+[ RUN      ] GridGraphInterfaceTest/0.ForEachStopReturnsFalse
+[       OK ] GridGraphInterfaceTest/0.ForEachStopReturnsFalse (0 ms)
+[----------] 37 tests from GridGraphInterfaceTest/0 (25 ms total)
+
+[----------] Global test environment tear-down
+[==========] 37 tests from 1 test suite ran. (25 ms total)
+[  PASSED  ] 37 tests.
+./tests/bin/testtrace
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 35 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 35 tests from CCircuitTraceTest
+[ RUN      ] CCircuitTraceTest.DefaultConstruction
+[       OK ] CCircuitTraceTest.DefaultConstruction (0 ms)
+[ RUN      ] CCircuitTraceTest.SetName
+[       OK ] CCircuitTraceTest.SetName (0 ms)
+[ RUN      ] CCircuitTraceTest.SetNameReturnsPreviousName
+[       OK ] CCircuitTraceTest.SetNameReturnsPreviousName (0 ms)
+[ RUN      ] CCircuitTraceTest.SetNameEmpty
+[       OK ] CCircuitTraceTest.SetNameEmpty (0 ms)
+[ RUN      ] CCircuitTraceTest.LocationCountInitiallyZero
+[       OK ] CCircuitTraceTest.LocationCountInitiallyZero (0 ms)
+[ RUN      ] CCircuitTraceTest.LocationOutOfBounds
+[       OK ] CCircuitTraceTest.LocationOutOfBounds (0 ms)
+[ RUN      ] CCircuitTraceTest.EdgeCountInitiallyZero
+[       OK ] CCircuitTraceTest.EdgeCountInitiallyZero (0 ms)
+[ RUN      ] CCircuitTraceTest.EdgeOutOfBounds
+[       OK ] CCircuitTraceTest.EdgeOutOfBounds (0 ms)
+[ RUN      ] CCircuitTraceTest.AddFirstEdge
+[       OK ] CCircuitTraceTest.AddFirstEdge (0 ms)
+[ RUN      ] CCircuitTraceTest.AddMultipleEdges
+[       OK ] CCircuitTraceTest.AddMultipleEdges (0 ms)
+[ RUN      ] CCircuitTraceTest.AddEdgeWithExistingLocations
+[       OK ] CCircuitTraceTest.AddEdgeWithExistingLocations (0 ms)
+[ RUN      ] CCircuitTraceTest.AddEdgeWithOneExistingLocation
+[       OK ] CCircuitTraceTest.AddEdgeWithOneExistingLocation (0 ms)
+[ RUN      ] CCircuitTraceTest.AddDuplicateEdge
+[       OK ] CCircuitTraceTest.AddDuplicateEdge (0 ms)
+[ RUN      ] CCircuitTraceTest.ReverseEdgeIsDifferent
+[       OK ] CCircuitTraceTest.ReverseEdgeIsDifferent (0 ms)
+[ RUN      ] CCircuitTraceTest.EdgeRetrievalPreservesInsertionOrder
+[       OK ] CCircuitTraceTest.EdgeRetrievalPreservesInsertionOrder (0 ms)
+[ RUN      ] CCircuitTraceTest.LocationsAreNotDuplicated
+[       OK ] CCircuitTraceTest.LocationsAreNotDuplicated (0 ms)
+[ RUN      ] CCircuitTraceTest.ConcatenateTraceEmpty
+[       OK ] CCircuitTraceTest.ConcatenateTraceEmpty (0 ms)
+[ RUN      ] CCircuitTraceTest.ConcatenateTraceAppend
+[       OK ] CCircuitTraceTest.ConcatenateTraceAppend (0 ms)
+[ RUN      ] CCircuitTraceTest.ConcatenateTraceAppendReverse
+[       OK ] CCircuitTraceTest.ConcatenateTraceAppendReverse (0 ms)
+[ RUN      ] CCircuitTraceTest.ConcatenateTracePrepend
+[       OK ] CCircuitTraceTest.ConcatenateTracePrepend (0 ms)
+[ RUN      ] CCircuitTraceTest.ConcatenateTracePrependReverse
+[       OK ] CCircuitTraceTest.ConcatenateTracePrependReverse (0 ms)
+[ RUN      ] CCircuitTraceTest.ConcatenateTraceDisjoint
+[       OK ] CCircuitTraceTest.ConcatenateTraceDisjoint (0 ms)
+[ RUN      ] CCircuitTraceTest.UnbrokenTrace
+[       OK ] CCircuitTraceTest.UnbrokenTrace (0 ms)
+[ RUN      ] CCircuitTraceTest.BrokenTrace
+[       OK ] CCircuitTraceTest.BrokenTrace (0 ms)
+[ RUN      ] CCircuitTraceTest.FixBrokenTrace
+[       OK ] CCircuitTraceTest.FixBrokenTrace (0 ms)
+[ RUN      ] CCircuitTraceTest.FixBrokenTraceRev
+[       OK ] CCircuitTraceTest.FixBrokenTraceRev (0 ms)
+[ RUN      ] CCircuitTraceTest.SimplifyStraightLine
+[       OK ] CCircuitTraceTest.SimplifyStraightLine (0 ms)
+[ RUN      ] CCircuitTraceTest.SimplifyPreservesTurns
+[       OK ] CCircuitTraceTest.SimplifyPreservesTurns (0 ms)
+[ RUN      ] CCircuitTraceTest.SimplifyAlreadySimplified
+[       OK ] CCircuitTraceTest.SimplifyAlreadySimplified (0 ms)
+[ RUN      ] CCircuitTraceTest.SimplifySingleEdge
+[       OK ] CCircuitTraceTest.SimplifySingleEdge (0 ms)
+[ RUN      ] CCircuitTraceTest.SimplifyEmptyTrace
+[       OK ] CCircuitTraceTest.SimplifyEmptyTrace (0 ms)
+[ RUN      ] CCircuitTraceTest.ElaborateHorizontalEdge
+[       OK ] CCircuitTraceTest.ElaborateHorizontalEdge (0 ms)
+[ RUN      ] CCircuitTraceTest.ElaborateVerticalEdge
+[       OK ] CCircuitTraceTest.ElaborateVerticalEdge (0 ms)
+[ RUN      ] CCircuitTraceTest.ElaborateDiagonalEdge
+[       OK ] CCircuitTraceTest.ElaborateDiagonalEdge (0 ms)
+[ RUN      ] CCircuitTraceTest.ElaborateReverseDiagonalEdge
+[       OK ] CCircuitTraceTest.ElaborateReverseDiagonalEdge (0 ms)
+[----------] 35 tests from CCircuitTraceTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 35 tests from 1 test suite ran. (2 ms total)
+[  PASSED  ] 35 tests.
+./tests/bin/testnet
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 55 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 55 tests from CCircuitNetTest
+[ RUN      ] CCircuitNetTest.DefaultConstruction
+[       OK ] CCircuitNetTest.DefaultConstruction (0 ms)
+[ RUN      ] CCircuitNetTest.SetName
+[       OK ] CCircuitNetTest.SetName (0 ms)
+[ RUN      ] CCircuitNetTest.SetNameReturnsNewName
+[       OK ] CCircuitNetTest.SetNameReturnsNewName (0 ms)
+[ RUN      ] CCircuitNetTest.SetNameEmpty
+[       OK ] CCircuitNetTest.SetNameEmpty (0 ms)
+[ RUN      ] CCircuitNetTest.PinCountInitiallyZero
+[       OK ] CCircuitNetTest.PinCountInitiallyZero (0 ms)
+[ RUN      ] CCircuitNetTest.PinLocationOutOfBounds
+[       OK ] CCircuitNetTest.PinLocationOutOfBounds (0 ms)
+[ RUN      ] CCircuitNetTest.AddFirstPin
+[       OK ] CCircuitNetTest.AddFirstPin (0 ms)
+[ RUN      ] CCircuitNetTest.AddMultiplePins
+[       OK ] CCircuitNetTest.AddMultiplePins (6 ms)
+[ RUN      ] CCircuitNetTest.AddDuplicatePin
+[       OK ] CCircuitNetTest.AddDuplicatePin (0 ms)
+[ RUN      ] CCircuitNetTest.PinLocationsAreNotDuplicated
+[       OK ] CCircuitNetTest.PinLocationsAreNotDuplicated (0 ms)
+[ RUN      ] CCircuitNetTest.PinRetrievalDoesNotRequireInsertionOrder
+[       OK ] CCircuitNetTest.PinRetrievalDoesNotRequireInsertionOrder (1 ms)
+[ RUN      ] CCircuitNetTest.TraceCountInitiallyZero
+[       OK ] CCircuitNetTest.TraceCountInitiallyZero (0 ms)
+[ RUN      ] CCircuitNetTest.TraceOutOfBounds
+[       OK ] CCircuitNetTest.TraceOutOfBounds (0 ms)
+[ RUN      ] CCircuitNetTest.AddFirstTrace
+[       OK ] CCircuitNetTest.AddFirstTrace (0 ms)
+[ RUN      ] CCircuitNetTest.AddMultipleTraces
+[       OK ] CCircuitNetTest.AddMultipleTraces (0 ms)
+[ RUN      ] CCircuitNetTest.TraceNameMustMatchNetName
+[       OK ] CCircuitNetTest.TraceNameMustMatchNetName (0 ms)
+[ RUN      ] CCircuitNetTest.TraceNameMustMatchEmptyNetName
+[       OK ] CCircuitNetTest.TraceNameMustMatchEmptyNetName (0 ms)
+[ RUN      ] CCircuitNetTest.AddDuplicateTrace
+[       OK ] CCircuitNetTest.AddDuplicateTrace (0 ms)
+[ RUN      ] CCircuitNetTest.AddTraceWithDifferentEdges
+[       OK ] CCircuitNetTest.AddTraceWithDifferentEdges (0 ms)
+[ RUN      ] CCircuitNetTest.AddTraceWithDuplicateEdgesFromAnotherTrace
+[       OK ] CCircuitNetTest.AddTraceWithDuplicateEdgesFromAnotherTrace (0 ms)
+[ RUN      ] CCircuitNetTest.AddBrokenTrace
+[       OK ] CCircuitNetTest.AddBrokenTrace (0 ms)
+[ RUN      ] CCircuitNetTest.TraceRetrieval
+[       OK ] CCircuitNetTest.TraceRetrieval (0 ms)
+[ RUN      ] CCircuitNetTest.NetWithoutTracesIsBroken
+[       OK ] CCircuitNetTest.NetWithoutTracesIsBroken (0 ms)
+[ RUN      ] CCircuitNetTest.NetWithPinsButNoTracesIsBroken
+[       OK ] CCircuitNetTest.NetWithPinsButNoTracesIsBroken (0 ms)
+[ RUN      ] CCircuitNetTest.NetWithOneConnectedTraceIsNotBroken
+[       OK ] CCircuitNetTest.NetWithOneConnectedTraceIsNotBroken (0 ms)
+[ RUN      ] CCircuitNetTest.NetWithUnconnectedPinIsBroken
+[       OK ] CCircuitNetTest.NetWithUnconnectedPinIsBroken (1 ms)
+[ RUN      ] CCircuitNetTest.NetWithConnectedMultipleTracesIsNotBroken
+[       OK ] CCircuitNetTest.NetWithConnectedMultipleTracesIsNotBroken (0 ms)
+[ RUN      ] CCircuitNetTest.DisconnectedTracesWithoutAdditionalPinsAreNotBroken
+[       OK ] CCircuitNetTest.DisconnectedTracesWithoutAdditionalPinsAreNotBroken (0 ms)
+[ RUN      ] CCircuitNetTest.DisconnectedPinGroupsAreBroken
+[       OK ] CCircuitNetTest.DisconnectedPinGroupsAreBroken (0 ms)
+[ RUN      ] CCircuitNetTest.ConnectedPinsThroughIntermediateJunctionAreNotBroken
+[       OK ] CCircuitNetTest.ConnectedPinsThroughIntermediateJunctionAreNotBroken (0 ms)
+[ RUN      ] CCircuitNetTest.BrokenIndividualTraceMakesNetBroken
+[       OK ] CCircuitNetTest.BrokenIndividualTraceMakesNetBroken (0 ms)
+[ RUN      ] CCircuitNetTest.FixAlreadyValidNet
+[       OK ] CCircuitNetTest.FixAlreadyValidNet (0 ms)
+[ RUN      ] CCircuitNetTest.FixBrokenIndividualTrace
+[       OK ] CCircuitNetTest.FixBrokenIndividualTrace (0 ms)
+[ RUN      ] CCircuitNetTest.FixDoesNotRouteBetweenSeparateTraces
+[       OK ] CCircuitNetTest.FixDoesNotRouteBetweenSeparateTraces (0 ms)
+[ RUN      ] CCircuitNetTest.FixRepairsIndividualTracesButDoesNotConnectPinGroups
+[       OK ] CCircuitNetTest.FixRepairsIndividualTracesButDoesNotConnectPinGroups (0 ms)
+[ RUN      ] CCircuitNetTest.SimplifyEmptyNet
+[       OK ] CCircuitNetTest.SimplifyEmptyNet (0 ms)
+[ RUN      ] CCircuitNetTest.SimplifySingleTrace
+[       OK ] CCircuitNetTest.SimplifySingleTrace (1 ms)
+[ RUN      ] CCircuitNetTest.SimplifyPreservesSeparateTraces
+[       OK ] CCircuitNetTest.SimplifyPreservesSeparateTraces (0 ms)
+[ RUN      ] CCircuitNetTest.SimplifySplitsIntersectingTraces
+[       OK ] CCircuitNetTest.SimplifySplitsIntersectingTraces (0 ms)
+[ RUN      ] CCircuitNetTest.SimplifyMergesTracesAtNonPinJunction
+[       OK ] CCircuitNetTest.SimplifyMergesTracesAtNonPinJunction (0 ms)
+[ RUN      ] CCircuitNetTest.SimplifyPreservesPinJunction
+[       OK ] CCircuitNetTest.SimplifyPreservesPinJunction (0 ms)
+[ RUN      ] CCircuitNetTest.SimplifyOverlappingTraces
+[       OK ] CCircuitNetTest.SimplifyOverlappingTraces (0 ms)
+[ RUN      ] CCircuitNetTest.SimplifySeparatedTraces
+[       OK ] CCircuitNetTest.SimplifySeparatedTraces (0 ms)
+[ RUN      ] CCircuitNetTest.ElaborateEmptyNet
+[       OK ] CCircuitNetTest.ElaborateEmptyNet (0 ms)
+[ RUN      ] CCircuitNetTest.ElaborateSingleTrace
+[       OK ] CCircuitNetTest.ElaborateSingleTrace (0 ms)
+[ RUN      ] CCircuitNetTest.ElaborateMultipleTraces
+[       OK ] CCircuitNetTest.ElaborateMultipleTraces (0 ms)
+[ RUN      ] CCircuitNetTest.ElaboratePreservesTraceNames
+[       OK ] CCircuitNetTest.ElaboratePreservesTraceNames (1 ms)
+[ RUN      ] CCircuitNetTest.CopyConstruction
+[       OK ] CCircuitNetTest.CopyConstruction (0 ms)
+[ RUN      ] CCircuitNetTest.CopyConstructionCreatesIndependentCopy
+[       OK ] CCircuitNetTest.CopyConstructionCreatesIndependentCopy (0 ms)
+[ RUN      ] CCircuitNetTest.CopyConstructionPreservesMultipleTraces
+[       OK ] CCircuitNetTest.CopyConstructionPreservesMultipleTraces (0 ms)
+[ RUN      ] CCircuitNetTest.CopyAssignment
+[       OK ] CCircuitNetTest.CopyAssignment (0 ms)
+[ RUN      ] CCircuitNetTest.CopyAssignmentCreatesIndependentCopy
+[       OK ] CCircuitNetTest.CopyAssignmentCreatesIndependentCopy (0 ms)
+[ RUN      ] CCircuitNetTest.CopyAssignmentOverwritesExistingContents
+[       OK ] CCircuitNetTest.CopyAssignmentOverwritesExistingContents (0 ms)
+[ RUN      ] CCircuitNetTest.MoveConstruction
+[       OK ] CCircuitNetTest.MoveConstruction (0 ms)
+[ RUN      ] CCircuitNetTest.MoveAssignment
+[       OK ] CCircuitNetTest.MoveAssignment (0 ms)
+[----------] 55 tests from CCircuitNetTest (15 ms total)
+
+[----------] Global test environment tear-down
+[==========] 55 tests from 1 test suite ran. (15 ms total)
+[  PASSED  ] 55 tests.
+./tests/bin/testnetlist
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 23 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 23 tests from CCircuitNetlistTest
+[ RUN      ] CCircuitNetlistTest.InitiallyEmpty
+[       OK ] CCircuitNetlistTest.InitiallyEmpty (1 ms)
+[ RUN      ] CCircuitNetlistTest.CopyConstruct
+[       OK ] CCircuitNetlistTest.CopyConstruct (0 ms)
+[ RUN      ] CCircuitNetlistTest.MoveConstruct
+[       OK ] CCircuitNetlistTest.MoveConstruct (0 ms)
+[ RUN      ] CCircuitNetlistTest.MoveAssignment
+[       OK ] CCircuitNetlistTest.MoveAssignment (0 ms)
+[ RUN      ] CCircuitNetlistTest.AddFirstPin
+[       OK ] CCircuitNetlistTest.AddFirstPin (0 ms)
+[ RUN      ] CCircuitNetlistTest.AddMultiplePinsToSameCircuit
+[       OK ] CCircuitNetlistTest.AddMultiplePinsToSameCircuit (0 ms)
+[ RUN      ] CCircuitNetlistTest.AddMultipleCircuits
+[       OK ] CCircuitNetlistTest.AddMultipleCircuits (0 ms)
+[ RUN      ] CCircuitNetlistTest.AddPinToEarlierCircuit
+[       OK ] CCircuitNetlistTest.AddPinToEarlierCircuit (0 ms)
+[ RUN      ] CCircuitNetlistTest.RejectDuplicatePin
+[       OK ] CCircuitNetlistTest.RejectDuplicatePin (0 ms)
+[ RUN      ] CCircuitNetlistTest.SameLocationDifferentCircuits
+[       OK ] CCircuitNetlistTest.SameLocationDifferentCircuits (0 ms)
+[ RUN      ] CCircuitNetlistTest.DifferentLocationsSameCircuit
+[       OK ] CCircuitNetlistTest.DifferentLocationsSameCircuit (0 ms)
+[ RUN      ] CCircuitNetlistTest.RepeatedCircuitName
+[       OK ] CCircuitNetlistTest.RepeatedCircuitName (0 ms)
+[ RUN      ] CCircuitNetlistTest.CircuitOrdering
+[       OK ] CCircuitNetlistTest.CircuitOrdering (0 ms)
+[ RUN      ] CCircuitNetlistTest.InvalidCircuitIndexPinCount
+[       OK ] CCircuitNetlistTest.InvalidCircuitIndexPinCount (0 ms)
+[ RUN      ] CCircuitNetlistTest.InvalidCircuitIndexCircuitName
+[       OK ] CCircuitNetlistTest.InvalidCircuitIndexCircuitName (0 ms)
+[ RUN      ] CCircuitNetlistTest.InvalidCircuitIndexPinLocation
+[       OK ] CCircuitNetlistTest.InvalidCircuitIndexPinLocation (1 ms)
+[ RUN      ] CCircuitNetlistTest.InvalidPinIndex
+[       OK ] CCircuitNetlistTest.InvalidPinIndex (0 ms)
+[ RUN      ] CCircuitNetlistTest.EmptyCircuitName
+[       OK ] CCircuitNetlistTest.EmptyCircuitName (0 ms)
+[ RUN      ] CCircuitNetlistTest.EmptyCircuitNameDoesNotAffectExistingCircuits
+[       OK ] CCircuitNetlistTest.EmptyCircuitNameDoesNotAffectExistingCircuits (0 ms)
+[ RUN      ] CCircuitNetlistTest.LargeNumberOfPins
+[       OK ] CCircuitNetlistTest.LargeNumberOfPins (781 ms)
+[ RUN      ] CCircuitNetlistTest.LargeNumberOfCircuits
+[       OK ] CCircuitNetlistTest.LargeNumberOfCircuits (4 ms)
+[ RUN      ] CCircuitNetlistTest.DuplicatePinDoesNotChangeCounts
+[       OK ] CCircuitNetlistTest.DuplicatePinDoesNotChangeCounts (0 ms)
+[ RUN      ] CCircuitNetlistTest.InterleavedCircuitInsertion
+[       OK ] CCircuitNetlistTest.InterleavedCircuitInsertion (0 ms)
+[----------] 23 tests from CCircuitNetlistTest (789 ms total)
+
+[----------] Global test environment tear-down
+[==========] 23 tests from 1 test suite ran. (789 ms total)
+[  PASSED  ] 23 tests.
+./tests/bin/testlayer
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 56 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 56 tests from CCircuitLayerTest
+[ RUN      ] CCircuitLayerTest.DefaultConstruction
+[       OK ] CCircuitLayerTest.DefaultConstruction (3 ms)
+[ RUN      ] CCircuitLayerTest.EmptyLayerHasNoPins
+[       OK ] CCircuitLayerTest.EmptyLayerHasNoPins (0 ms)
+[ RUN      ] CCircuitLayerTest.MoveConstructionOfEmptyLayer
+[       OK ] CCircuitLayerTest.MoveConstructionOfEmptyLayer (0 ms)
+[ RUN      ] CCircuitLayerTest.MoveConstructionOfPopulatedLayer
+[       OK ] CCircuitLayerTest.MoveConstructionOfPopulatedLayer (1 ms)
+[ RUN      ] CCircuitLayerTest.EmptyLayerHasNoNets
+[       OK ] CCircuitLayerTest.EmptyLayerHasNoNets (0 ms)
+[ RUN      ] CCircuitLayerTest.PinCountInitiallyZero
+[       OK ] CCircuitLayerTest.PinCountInitiallyZero (0 ms)
+[ RUN      ] CCircuitLayerTest.PinLocationOutOfBounds
+[       OK ] CCircuitLayerTest.PinLocationOutOfBounds (1 ms)
+[ RUN      ] CCircuitLayerTest.AddFirstPin
+[       OK ] CCircuitLayerTest.AddFirstPin (0 ms)
+[ RUN      ] CCircuitLayerTest.AddMultiplePins
+[       OK ] CCircuitLayerTest.AddMultiplePins (0 ms)
+[ RUN      ] CCircuitLayerTest.PinRetrieval
+[       OK ] CCircuitLayerTest.PinRetrieval (0 ms)
+[ RUN      ] CCircuitLayerTest.PinLocationAtInvalidIndex
+[       OK ] CCircuitLayerTest.PinLocationAtInvalidIndex (0 ms)
+[ RUN      ] CCircuitLayerTest.AddPinToDifferentNets
+[       OK ] CCircuitLayerTest.AddPinToDifferentNets (0 ms)
+[ RUN      ] CCircuitLayerTest.AddDuplicatePin
+[       OK ] CCircuitLayerTest.AddDuplicatePin (0 ms)
+[ RUN      ] CCircuitLayerTest.AddSameLocationToDifferentNets
+[       OK ] CCircuitLayerTest.AddSameLocationToDifferentNets (0 ms)
+[ RUN      ] CCircuitLayerTest.PinLocationsForExistingNet
+[       OK ] CCircuitLayerTest.PinLocationsForExistingNet (0 ms)
+[ RUN      ] CCircuitLayerTest.PinLocationsForDifferentNets
+[       OK ] CCircuitLayerTest.PinLocationsForDifferentNets (0 ms)
+[ RUN      ] CCircuitLayerTest.PinLocationsForMissingNet
+[       OK ] CCircuitLayerTest.PinLocationsForMissingNet (1 ms)
+[ RUN      ] CCircuitLayerTest.PinLocationsForNetWithoutPins
+[       OK ] CCircuitLayerTest.PinLocationsForNetWithoutPins (0 ms)
+[ RUN      ] CCircuitLayerTest.NetCountInitiallyZero
+[       OK ] CCircuitLayerTest.NetCountInitiallyZero (0 ms)
+[ RUN      ] CCircuitLayerTest.AddFirstNet
+[       OK ] CCircuitLayerTest.AddFirstNet (0 ms)
+[ RUN      ] CCircuitLayerTest.AddMultipleNets
+[       OK ] CCircuitLayerTest.AddMultipleNets (0 ms)
+[ RUN      ] CCircuitLayerTest.CircuitNetOutOfBounds
+[       OK ] CCircuitLayerTest.CircuitNetOutOfBounds (0 ms)
+[ RUN      ] CCircuitLayerTest.CircuitNetByNameOutOfBounds
+[       OK ] CCircuitLayerTest.CircuitNetByNameOutOfBounds (0 ms)
+[ RUN      ] CCircuitLayerTest.CircuitNetByIndex
+[       OK ] CCircuitLayerTest.CircuitNetByIndex (0 ms)
+[ RUN      ] CCircuitLayerTest.CircuitNetByName
+[       OK ] CCircuitLayerTest.CircuitNetByName (0 ms)
+[ RUN      ] CCircuitLayerTest.CircuitNetRetrievalReturnsIndependentCopy
+[       OK ] CCircuitLayerTest.CircuitNetRetrievalReturnsIndependentCopy (0 ms)
+[ RUN      ] CCircuitLayerTest.AddCircuitNetWithPins
+[       OK ] CCircuitLayerTest.AddCircuitNetWithPins (0 ms)
+[ RUN      ] CCircuitLayerTest.AddCircuitNetWithTraces
+[       OK ] CCircuitLayerTest.AddCircuitNetWithTraces (0 ms)
+[ RUN      ] CCircuitLayerTest.AddEmptyCircuitNet
+[       OK ] CCircuitLayerTest.AddEmptyCircuitNet (0 ms)
+[ RUN      ] CCircuitLayerTest.AddDuplicateCircuitNetWithoutMerge
+IN tests/src/CircuitLayerTest.cpp @ 460
+IN tests/src/CircuitLayerTest.cpp @ 462
+IN tests/src/CircuitLayerTest.cpp @ 464
+IN tests/src/CircuitLayerTest.cpp @ 467
+[       OK ] CCircuitLayerTest.AddDuplicateCircuitNetWithoutMerge (1 ms)
+[ RUN      ] CCircuitLayerTest.AddDifferentNamesWithoutMerge
+[       OK ] CCircuitLayerTest.AddDifferentNamesWithoutMerge (0 ms)
+[ RUN      ] CCircuitLayerTest.MergeExistingNet
+[       OK ] CCircuitLayerTest.MergeExistingNet (0 ms)
+[ RUN      ] CCircuitLayerTest.MergePreservesExistingPins
+[       OK ] CCircuitLayerTest.MergePreservesExistingPins (1 ms)
+[ RUN      ] CCircuitLayerTest.MergeDoesNotDuplicatePins
+[       OK ] CCircuitLayerTest.MergeDoesNotDuplicatePins (0 ms)
+[ RUN      ] CCircuitLayerTest.MergePreservesTraces
+[       OK ] CCircuitLayerTest.MergePreservesTraces (0 ms)
+[ RUN      ] CCircuitLayerTest.MergeDifferentNetDoesNotChangeNetCount
+[       OK ] CCircuitLayerTest.MergeDifferentNetDoesNotChangeNetCount (0 ms)
+[ RUN      ] CCircuitLayerTest.AddPinToExistingCircuitNet
+[       OK ] CCircuitLayerTest.AddPinToExistingCircuitNet (0 ms)
+[ RUN      ] CCircuitLayerTest.AddPinCreatesNewCircuitNet
+[       OK ] CCircuitLayerTest.AddPinCreatesNewCircuitNet (0 ms)
+[ RUN      ] CCircuitLayerTest.AddPinToExistingNetDoesNotCreateAnotherNet
+[       OK ] CCircuitLayerTest.AddPinToExistingNetDoesNotCreateAnotherNet (0 ms)
+[ RUN      ] CCircuitLayerTest.AddPinToAnotherNet
+[       OK ] CCircuitLayerTest.AddPinToAnotherNet (0 ms)
+[ RUN      ] CCircuitLayerTest.NoShortedNets
+[       OK ] CCircuitLayerTest.NoShortedNets (0 ms)
+[ RUN      ] CCircuitLayerTest.EmptyLayerHasNoShortedNets
+[       OK ] CCircuitLayerTest.EmptyLayerHasNoShortedNets (0 ms)
+[ RUN      ] CCircuitLayerTest.TwoNetsIntersectingAreShorted
+[       OK ] CCircuitLayerTest.TwoNetsIntersectingAreShorted (0 ms)
+[ RUN      ] CCircuitLayerTest.MultipleShortedNets
+[       OK ] CCircuitLayerTest.MultipleShortedNets (0 ms)
+[ RUN      ] CCircuitLayerTest.ShortedNetsAreNotReportedForDifferentLocations
+[       OK ] CCircuitLayerTest.ShortedNetsAreNotReportedForDifferentLocations (0 ms)
+[ RUN      ] CCircuitLayerTest.EmptyLayerHasNoBrokenNets
+[       OK ] CCircuitLayerTest.EmptyLayerHasNoBrokenNets (0 ms)
+[ RUN      ] CCircuitLayerTest.LayerWithValidNetHasNoBrokenNets
+[       OK ] CCircuitLayerTest.LayerWithValidNetHasNoBrokenNets (0 ms)
+[ RUN      ] CCircuitLayerTest.LayerWithBrokenNetReportsBrokenNet
+[       OK ] CCircuitLayerTest.LayerWithBrokenNetReportsBrokenNet (0 ms)
+[ RUN      ] CCircuitLayerTest.LayerWithValidAndBrokenNets
+[       OK ] CCircuitLayerTest.LayerWithValidAndBrokenNets (0 ms)
+[ RUN      ] CCircuitLayerTest.LayerWithMultipleBrokenNets
+[       OK ] CCircuitLayerTest.LayerWithMultipleBrokenNets (1 ms)
+[ RUN      ] CCircuitLayerTest.BrokenNetDoesNotPreventAddingAnotherNet
+[       OK ] CCircuitLayerTest.BrokenNetDoesNotPreventAddingAnotherNet (0 ms)
+[ RUN      ] CCircuitLayerTest.AddPinDoesCreateCircuitNet
+[       OK ] CCircuitLayerTest.AddPinDoesCreateCircuitNet (0 ms)
+[ RUN      ] CCircuitLayerTest.AddMultiplePinsWithCreatingNets
+[       OK ] CCircuitLayerTest.AddMultiplePinsWithCreatingNets (0 ms)
+[ RUN      ] CCircuitLayerTest.AddPinWhenNetAlreadyExists
+[       OK ] CCircuitLayerTest.AddPinWhenNetAlreadyExists (0 ms)
+[ RUN      ] CCircuitLayerTest.AddPinsForMultipleNetsWithAddingNets
+[       OK ] CCircuitLayerTest.AddPinsForMultipleNetsWithAddingNets (0 ms)
+[ RUN      ] CCircuitLayerTest.PinLocationsAvailableWithCircuitNet
+[       OK ] CCircuitLayerTest.PinLocationsAvailableWithCircuitNet (0 ms)
+[----------] 56 tests from CCircuitLayerTest (16 ms total)
+
+[----------] Global test environment tear-down
+[==========] 56 tests from 1 test suite ran. (16 ms total)
+[  PASSED  ] 56 tests.
+./tests/bin/testboard
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 45 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 45 tests from CCircuitBoardTest
+[ RUN      ] CCircuitBoardTest.DefaultConstruction
+[       OK ] CCircuitBoardTest.DefaultConstruction (3 ms)
+[ RUN      ] CCircuitBoardTest.EmptyBoardHasNoLayers
+[       OK ] CCircuitBoardTest.EmptyBoardHasNoLayers (0 ms)
+[ RUN      ] CCircuitBoardTest.EmptyBoardLayerRetrieval
+[       OK ] CCircuitBoardTest.EmptyBoardLayerRetrieval (0 ms)
+[ RUN      ] CCircuitBoardTest.CopyConstructionOfEmptyBoard
+[       OK ] CCircuitBoardTest.CopyConstructionOfEmptyBoard (0 ms)
+[ RUN      ] CCircuitBoardTest.CopyConstructionOfPopulatedBoard
+[       OK ] CCircuitBoardTest.CopyConstructionOfPopulatedBoard (4 ms)
+[ RUN      ] CCircuitBoardTest.MoveConstructionOfEmptyBoard
+[       OK ] CCircuitBoardTest.MoveConstructionOfEmptyBoard (0 ms)
+[ RUN      ] CCircuitBoardTest.MoveConstructionOfPopulatedBoard
+[       OK ] CCircuitBoardTest.MoveConstructionOfPopulatedBoard (1 ms)
+[ RUN      ] CCircuitBoardTest.CopyAssignmentOfEmptyBoard
+[       OK ] CCircuitBoardTest.CopyAssignmentOfEmptyBoard (0 ms)
+[ RUN      ] CCircuitBoardTest.CopyAssignmentOfPopulatedBoard
+[       OK ] CCircuitBoardTest.CopyAssignmentOfPopulatedBoard (1 ms)
+[ RUN      ] CCircuitBoardTest.CopyAssignmentReplacesExistingLayers
+[       OK ] CCircuitBoardTest.CopyAssignmentReplacesExistingLayers (1 ms)
+[ RUN      ] CCircuitBoardTest.MoveAssignmentOfEmptyBoard
+[       OK ] CCircuitBoardTest.MoveAssignmentOfEmptyBoard (0 ms)
+[ RUN      ] CCircuitBoardTest.MoveAssignmentOfPopulatedBoard
+[       OK ] CCircuitBoardTest.MoveAssignmentOfPopulatedBoard (1 ms)
+[ RUN      ] CCircuitBoardTest.MoveAssignmentReplacesExistingLayers
+[       OK ] CCircuitBoardTest.MoveAssignmentReplacesExistingLayers (10 ms)
+[ RUN      ] CCircuitBoardTest.LayerCountInitiallyZero
+[       OK ] CCircuitBoardTest.LayerCountInitiallyZero (0 ms)
+[ RUN      ] CCircuitBoardTest.LayerCountAfterCreatingBoardFromNetlist
+[       OK ] CCircuitBoardTest.LayerCountAfterCreatingBoardFromNetlist (0 ms)
+[ RUN      ] CCircuitBoardTest.LayerCountAfterCreatingLayerNets
+[       OK ] CCircuitBoardTest.LayerCountAfterCreatingLayerNets (2 ms)
+[ RUN      ] CCircuitBoardTest.PerimeterCheck
+[       OK ] CCircuitBoardTest.PerimeterCheck (0 ms)
+[ RUN      ] CCircuitBoardTest.LayerOutOfBounds
+[       OK ] CCircuitBoardTest.LayerOutOfBounds (0 ms)
+[ RUN      ] CCircuitBoardTest.LayerAtInvalidIndex
+[       OK ] CCircuitBoardTest.LayerAtInvalidIndex (0 ms)
+[ RUN      ] CCircuitBoardTest.RetrieveEveryLayer
+[       OK ] CCircuitBoardTest.RetrieveEveryLayer (0 ms)
+[ RUN      ] CCircuitBoardTest.RetrievedLayerContainsExpectedNets
+[       OK ] CCircuitBoardTest.RetrievedLayerContainsExpectedNets (3 ms)
+[ RUN      ] CCircuitBoardTest.RetrievedNetlistContainsOriginalContent
+[       OK ] CCircuitBoardTest.RetrievedNetlistContainsOriginalContent (0 ms)
+[ RUN      ] CCircuitBoardTest.BoardDimensionsAreCorrect
+[       OK ] CCircuitBoardTest.BoardDimensionsAreCorrect (4 ms)
+[ RUN      ] CCircuitBoardTest.RetrievedLayerIsIndependentCopy
+[       OK ] CCircuitBoardTest.RetrievedLayerIsIndependentCopy (1 ms)
+[ RUN      ] CCircuitBoardTest.CreateBoardFromEmptyNetlist
+[       OK ] CCircuitBoardTest.CreateBoardFromEmptyNetlist (0 ms)
+[ RUN      ] CCircuitBoardTest.CreateBoardFromSingleCircuit
+[       OK ] CCircuitBoardTest.CreateBoardFromSingleCircuit (0 ms)
+[ RUN      ] CCircuitBoardTest.CreateBoardFromMultipleCircuits
+[       OK ] CCircuitBoardTest.CreateBoardFromMultipleCircuits (0 ms)
+[ RUN      ] CCircuitBoardTest.CreateBoardFromNetlistCreatesOneLayerPerCircuit
+[       OK ] CCircuitBoardTest.CreateBoardFromNetlistCreatesOneLayerPerCircuit (0 ms)
+[ RUN      ] CCircuitBoardTest.CreateBoardFromNetlistPreservesCircuitNames
+[       OK ] CCircuitBoardTest.CreateBoardFromNetlistPreservesCircuitNames (0 ms)
+[ RUN      ] CCircuitBoardTest.CreateLayerNetsOnEmptyBoard
+[       OK ] CCircuitBoardTest.CreateLayerNetsOnEmptyBoard (0 ms)
+[ RUN      ] CCircuitBoardTest.CreateLayerNetsCreatesOneLayerPerCircuit
+[       OK ] CCircuitBoardTest.CreateLayerNetsCreatesOneLayerPerCircuit (1 ms)
+[ RUN      ] CCircuitBoardTest.CreateLayerNetsCreatesConnectedNets
+[       OK ] CCircuitBoardTest.CreateLayerNetsCreatesConnectedNets (1 ms)
+[ RUN      ] CCircuitBoardTest.CreateLayerNetsDoesNotCreateBrokenNets
+[       OK ] CCircuitBoardTest.CreateLayerNetsDoesNotCreateBrokenNets (1 ms)
+[ RUN      ] CCircuitBoardTest.CreateLayerNetsDoesNotCreateShortedNets
+[       OK ] CCircuitBoardTest.CreateLayerNetsDoesNotCreateShortedNets (1 ms)
+[ RUN      ] CCircuitBoardTest.CreateLayerNetsWithSingleCircuit
+[       OK ] CCircuitBoardTest.CreateLayerNetsWithSingleCircuit (0 ms)
+[ RUN      ] CCircuitBoardTest.CreateLayerNetsCanBeCalledRepeatedly
+[       OK ] CCircuitBoardTest.CreateLayerNetsCanBeCalledRepeatedly (11 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersOnEmptyBoard
+[       OK ] CCircuitBoardTest.MinimizeLayersOnEmptyBoard (0 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersAfterCreatingLayerNets
+[       OK ] CCircuitBoardTest.MinimizeLayersAfterCreatingLayerNets (2 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersDoesNotIncreaseLayerCount
+[       OK ] CCircuitBoardTest.MinimizeLayersDoesNotIncreaseLayerCount (1 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersPreservesCircuitNets
+[       OK ] CCircuitBoardTest.MinimizeLayersPreservesCircuitNets (4 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersPreservesConnectivity
+[       OK ] CCircuitBoardTest.MinimizeLayersPreservesConnectivity (7 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersDoesNotCreateShortedNets
+[       OK ] CCircuitBoardTest.MinimizeLayersDoesNotCreateShortedNets (2 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersDoesNotCreateBrokenNets
+[       OK ] CCircuitBoardTest.MinimizeLayersDoesNotCreateBrokenNets (2 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersCanBeCalledRepeatedly
+[       OK ] CCircuitBoardTest.MinimizeLayersCanBeCalledRepeatedly (2 ms)
+[ RUN      ] CCircuitBoardTest.MinimizeLayersWontShortNets
+[       OK ] CCircuitBoardTest.MinimizeLayersWontShortNets (3 ms)
+[----------] 45 tests from CCircuitBoardTest (83 ms total)
+
+[----------] Global test environment tear-down
+[==========] 45 tests from 1 test suite ran. (83 ms total)
+[  PASSED  ] 45 tests.
+./tests/bin/testextra
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 25 tests from 7 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from TrieMapTest
+[ RUN      ] TrieMapTest.EmptyMap
+[       OK ] TrieMapTest.EmptyMap (0 ms)
+[ RUN      ] TrieMapTest.AddAndFind
+[       OK ] TrieMapTest.AddAndFind (0 ms)
+[ RUN      ] TrieMapTest.DuplicateAndEmptyKeys
+[       OK ] TrieMapTest.DuplicateAndEmptyKeys (0 ms)
+[ RUN      ] TrieMapTest.CopyAndMove
+[       OK ] TrieMapTest.CopyAndMove (0 ms)
+[----------] 4 tests from TrieMapTest (1 ms total)
+
+[----------] 2 tests from MinHeapTest
+[ RUN      ] MinHeapTest.PopsInSortedOrder
+[       OK ] MinHeapTest.PopsInSortedOrder (1 ms)
+[ RUN      ] MinHeapTest.TiesUseValue
+[       OK ] MinHeapTest.TiesUseValue (0 ms)
+[----------] 2 tests from MinHeapTest (1 ms total)
+
+[----------] 5 tests from ColorVerticesTest
+[ RUN      ] ColorVerticesTest.KeepCurrentKeepsPrecoloredVertices
+[       OK ] ColorVerticesTest.KeepCurrentKeepsPrecoloredVertices (2 ms)
+[ RUN      ] ColorVerticesTest.KeepCurrentConflictFails
+[       OK ] ColorVerticesTest.KeepCurrentConflictFails (0 ms)
+[ RUN      ] ColorVerticesTest.KeepBestFindsMinimum
+[       OK ] ColorVerticesTest.KeepBestFindsMinimum (0 ms)
+[ RUN      ] ColorVerticesTest.OddCycleNeedsThree
+[       OK ] ColorVerticesTest.OddCycleNeedsThree (0 ms)
+[ RUN      ] ColorVerticesTest.RemovedVerticesAndEmptyGraph
+[       OK ] ColorVerticesTest.RemovedVerticesAndEmptyGraph (0 ms)
+[----------] 5 tests from ColorVerticesTest (2 ms total)
+
+[----------] 3 tests from GridGraphExtraTest
+[ RUN      ] GridGraphExtraTest.WeightedSearchSkipAndStop
+[       OK ] GridGraphExtraTest.WeightedSearchSkipAndStop (1 ms)
+[ RUN      ] GridGraphExtraTest.DepthFirstSkipAndInvalid
+[       OK ] GridGraphExtraTest.DepthFirstSkipAndInvalid (0 ms)
+[ RUN      ] GridGraphExtraTest.TagsAndInvalidQueries
+[       OK ] GridGraphExtraTest.TagsAndInvalidQueries (1 ms)
+[----------] 3 tests from GridGraphExtraTest (3 ms total)
+
+[----------] 2 tests from CircuitPointsTest
+[ RUN      ] CircuitPointsTest.NetPointsIncludeMiddles
+[       OK ] CircuitPointsTest.NetPointsIncludeMiddles (0 ms)
+[ RUN      ] CircuitPointsTest.ShortedMatrix
+[       OK ] CircuitPointsTest.ShortedMatrix (0 ms)
+[----------] 2 tests from CircuitPointsTest (0 ms total)
+
+[----------] 2 tests from CircuitLayerExtraTest
+[ RUN      ] CircuitLayerExtraTest.EmptyNamesRejected
+[       OK ] CircuitLayerExtraTest.EmptyNamesRejected (0 ms)
+[ RUN      ] CircuitLayerExtraTest.PinOnTraceIsShort
+[       OK ] CircuitLayerExtraTest.PinOnTraceIsShort (1 ms)
+[----------] 2 tests from CircuitLayerExtraTest (1 ms total)
+
+[----------] 7 tests from CircuitBoardExtraTest
+[ RUN      ] CircuitBoardExtraTest.PowerNetsAreNotRouted
+[       OK ] CircuitBoardExtraTest.PowerNetsAreNotRouted (21 ms)
+[ RUN      ] CircuitBoardExtraTest.MinimizeAndReroute
+[       OK ] CircuitBoardExtraTest.MinimizeAndReroute (36 ms)
+[ RUN      ] CircuitBoardExtraTest.EmptyBoardOperations
+[       OK ] CircuitBoardExtraTest.EmptyBoardOperations (0 ms)
+[ RUN      ] CircuitBoardExtraTest.MoveAndSelfAssign
+[       OK ] CircuitBoardExtraTest.MoveAndSelfAssign (0 ms)
+[ RUN      ] CircuitBoardExtraTest.UnroutableNetFails
+[       OK ] CircuitBoardExtraTest.UnroutableNetFails (0 ms)
+[ RUN      ] CircuitBoardExtraTest.SinglePinNetNeedsNoTrace
+[       OK ] CircuitBoardExtraTest.SinglePinNetNeedsNoTrace (0 ms)
+[ RUN      ] CircuitBoardExtraTest.RerouteKeepsUnknownNet
+[       OK ] CircuitBoardExtraTest.RerouteKeepsUnknownNet (0 ms)
+[----------] 7 tests from CircuitBoardExtraTest (60 ms total)
+
+[----------] Global test environment tear-down
+[==========] 25 tests from 7 test suites ran. (70 ms total)
+[  PASSED  ] 25 tests.
+lcov --capture --directory "`pwd`" --output-file ./tests/htmlconv/lcov.info --ignore-errors inconsistent,source 2> lcov.err && \
+grep -v "mismatched end line" lcov.err >&2 ; rm -f lcov.err
+Capturing coverage data from /workspace
+geninfo cmd: '/usr/bin/geninfo /workspace --toolname lcov --output-filename ./tests/htmlconv/lcov.info --ignore-errors inconsistent --ignore-errors source'
+Found gcov version: 14.2.0
+Using intermediate gcov format
+Recording 'internal' directories:
+	/workspace
+Writing temporary data to /tmp/geninfo_datgJHC
+Scanning /workspace for .gcda files ...
+Found 16 data files in /workspace
+using: chunkSize: 1, nchunks:16, intervalLength:0
+Finished processing 16 GCDA files
+Apply filtering..
+Finished filter file processing
+Finished .info-file creation
+Summary coverage rate:
+  source files: 89
+  lines.......: 89.5% (7480 of 8357 lines)
+  functions...: 84.3% (5222 of 6194 functions)
+Message summary:
+  100 warning messages:
+    count: 1
+    inconsistent: 99
+  432 ignore messages:
+    inconsistent: 432
+lcov: WARNING: using JSON module "JSON::PP" - which is much slower than some alternatives.  Consider installing one of JSON::XS or Cpanel::JSON::XS
+lcov: WARNING: (count) max_message_count=100 reached for 'inconsistent' messages: no more will be reported.
+	To increase or decrease this limit use '--rc max_message_count=value'.
+	(use "lcov --ignore-errors count,count ..." to suppress this warning)
+lcov --remove ./tests/htmlconv/lcov.info '/usr/*' '*/tests/src/*'  --output-file ./tests/htmlconv/lcov.info
+Excluding /usr/include/c++/14/atomic
+Excluding /usr/include/c++/14/bit
+Excluding /usr/include/c++/14/bits/alloc_traits.h
+Excluding /usr/include/c++/14/bits/allocator.h
+Excluding /usr/include/c++/14/bits/atomic_base.h
+Excluding /usr/include/c++/14/bits/basic_string.h
+Excluding /usr/include/c++/14/bits/basic_string.tcc
+Excluding /usr/include/c++/14/bits/char_traits.h
+Excluding /usr/include/c++/14/bits/charconv.h
+Excluding /usr/include/c++/14/bits/cpp_type_traits.h
+Excluding /usr/include/c++/14/bits/deque.tcc
+Excluding /usr/include/c++/14/bits/functional_hash.h
+Excluding /usr/include/c++/14/bits/hashtable.h
+Excluding /usr/include/c++/14/bits/hashtable_policy.h
+Excluding /usr/include/c++/14/bits/invoke.h
+Excluding /usr/include/c++/14/bits/ios_base.h
+Excluding /usr/include/c++/14/bits/iterator_concepts.h
+Excluding /usr/include/c++/14/bits/move.h
+Excluding /usr/include/c++/14/bits/new_allocator.h
+Excluding /usr/include/c++/14/bits/predefined_ops.h
+Excluding /usr/include/c++/14/bits/ptr_traits.h
+Excluding /usr/include/c++/14/bits/std_function.h
+Excluding /usr/include/c++/14/bits/stl_algo.h
+Excluding /usr/include/c++/14/bits/stl_algobase.h
+Excluding /usr/include/c++/14/bits/stl_bvector.h
+Excluding /usr/include/c++/14/bits/stl_construct.h
+Excluding /usr/include/c++/14/bits/stl_deque.h
+Excluding /usr/include/c++/14/bits/stl_function.h
+Excluding /usr/include/c++/14/bits/stl_heap.h
+Excluding /usr/include/c++/14/bits/stl_iterator.h
+Excluding /usr/include/c++/14/bits/stl_iterator_base_funcs.h
+Excluding /usr/include/c++/14/bits/stl_iterator_base_types.h
+Excluding /usr/include/c++/14/bits/stl_pair.h
+Excluding /usr/include/c++/14/bits/stl_set.h
+Excluding /usr/include/c++/14/bits/stl_tree.h
+Excluding /usr/include/c++/14/bits/stl_uninitialized.h
+Excluding /usr/include/c++/14/bits/stl_vector.h
+Excluding /usr/include/c++/14/bits/unique_ptr.h
+Excluding /usr/include/c++/14/bits/unordered_map.h
+Excluding /usr/include/c++/14/bits/unordered_set.h
+Excluding /usr/include/c++/14/bits/vector.tcc
+Excluding /usr/include/c++/14/cmath
+Excluding /usr/include/c++/14/compare
+Excluding /usr/include/c++/14/ext/aligned_buffer.h
+Excluding /usr/include/c++/14/ext/alloc_traits.h
+Excluding /usr/include/c++/14/initializer_list
+Excluding /usr/include/c++/14/limits
+Excluding /usr/include/c++/14/new
+Excluding /usr/include/c++/14/tuple
+Excluding /usr/include/c++/14/type_traits
+Excluding /usr/include/c++/14/typeinfo
+Excluding /usr/include/gmock/gmock-matchers.h
+Excluding /usr/include/gmock/internal/gmock-internal-utils.h
+Excluding /usr/include/gtest/gtest-assertion-result.h
+Excluding /usr/include/gtest/gtest-matchers.h
+Excluding /usr/include/gtest/gtest-message.h
+Excluding /usr/include/gtest/gtest-printers.h
+Excluding /usr/include/gtest/gtest.h
+Excluding /usr/include/gtest/internal/gtest-internal.h
+Excluding /usr/include/gtest/internal/gtest-port.h
+Excluding /usr/include/gtest/internal/gtest-type-util.h
+Excluding /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h
+Excluding /workspace/tests/src/CircuitBoardTest.cpp
+Excluding /workspace/tests/src/CircuitLayerTest.cpp
+Excluding /workspace/tests/src/CircuitNetTest.cpp
+Excluding /workspace/tests/src/CircuitNetlistTest.cpp
+Excluding /workspace/tests/src/CircuitTraceTest.cpp
+Excluding /workspace/tests/src/ExtraTest.cpp
+Excluding /workspace/tests/src/GraphFactory.h
+Excluding /workspace/tests/src/GraphTest.cpp
+Excluding /workspace/tests/src/GridGraphFactory.h
+Excluding /workspace/tests/src/GridGraphTest.cpp
+Excluding /workspace/tests/src/MutableGraphTest.cpp
+Removed 73 files
+Writing data to ./tests/htmlconv/lcov.info
+Summary coverage rate:
+  source files: 14
+  lines.......: 96.8% (1595 of 1647 lines)
+  functions...: 96.8% (243 of 251 functions)
+Message summary:
+  no messages were reported
+genhtml ./tests/htmlconv/lcov.info --output-directory ./tests/htmlconv
+Reading tracefile ./tests/htmlconv/lcov.info.
+Found 14 entries.
+Found common filename prefix "/workspace"
+Generating output.
+Processing file include/CircuitPoints.h
+  lines=52 hit=50 functions=3 hit=3
+Processing file include/CircuitBoardDefinitions.h
+  lines=3 hit=3 functions=1 hit=1
+Processing file include/GridGraph.h
+  lines=4 hit=4 functions=3 hit=3
+Processing file include/Graph.h
+  lines=1 hit=1 functions=2 hit=1
+Processing file include/MutableGraph.h
+  lines=5 hit=5 functions=5 hit=5
+Processing file include/MinHeap.h
+  lines=44 hit=44 functions=7 hit=7
+Processing file src/AdjacencyListGraph.cpp
+  lines=273 hit=266 functions=42 hit=40
+Processing file include/TrieMap.h
+  lines=65 hit=65 functions=9 hit=9
+Processing file src/CircuitLayer.cpp
+  lines=118 hit=118 functions=26 hit=26
+Processing file src/CircuitBoard.cpp
+  lines=354 hit=340 functions=38 hit=38
+Processing file src/CircuitNetlist.cpp
+  lines=62 hit=61 functions=18 hit=18
+Processing file src/CircuitNet.cpp
+  lines=246 hit=233 functions=25 hit=24
+Processing file src/MyImplGridGraph.cpp
+  lines=239 hit=238 functions=49 hit=47
+Processing file src/CircuitTrace.cpp
+  lines=181 hit=167 functions=23 hit=21
+Overall coverage rate:
+  source files: 14
+  lines.......: 96.8% (1595 of 1647 lines)
+  functions...: 96.8% (243 of 251 functions)
+Message summary:
+  no messages were reported
+valgrind --leak-check=full --errors-for-leak-kinds=definite,indirect --error-exitcode=1 ./bin/routenetlist -i ./data/simple.net -o ./bin/simple.circ
+==4496== Memcheck, a memory error detector
+==4496== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4496== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
+==4496== Command: ./bin/routenetlist -i ./data/simple.net -o ./bin/simple.circ
+==4496== 
+IN src/CircuitUtils.cpp @ 52 0
+Processed input file './data/simple.net' -> output './bin/simple.circ'
+-----------------------------------------------------------------------
+Net Count         : 14
+Layer Count       : 3
+-----------------------------------------------------------------------
+Board From Netlist: 132,701,733ns
+Route Layers      : 1,231,114,789ns
+Minimize Layers   : 166,671,461ns
+-----------------------------------------------------------------------
+Total Time        : 1,530,587,589ns
+==4496== 
+==4496== HEAP SUMMARY:
+==4496==     in use at exit: 1,423 bytes in 15 blocks
+==4496==   total heap usage: 2,151 allocs, 2,136 frees, 2,259,427 bytes allocated
+==4496== 
+==4496== LEAK SUMMARY:
+==4496==    definitely lost: 0 bytes in 0 blocks
+==4496==    indirectly lost: 0 bytes in 0 blocks
+==4496==      possibly lost: 0 bytes in 0 blocks
+==4496==    still reachable: 1,423 bytes in 15 blocks
+==4496==         suppressed: 0 bytes in 0 blocks
+==4496== Reachable blocks (those to which a pointer was found) are not shown.
+==4496== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==4496== 
+==4496== For lists of detected and suppressed errors, rerun with: -s
+==4496== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+valgrind --leak-check=full --errors-for-leak-kinds=definite,indirect --error-exitcode=1 ./bin/verifyboard -i ./bin/simple.circ
+==4506== Memcheck, a memory error detector
+==4506== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4506== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
+==4506== Command: ./bin/verifyboard -i ./bin/simple.circ
+==4506== 
+Board './bin/simple.circ' has no broken or shorted nets!
+==4506== 
+==4506== HEAP SUMMARY:
+==4506==     in use at exit: 0 bytes in 0 blocks
+==4506==   total heap usage: 1,386 allocs, 1,386 frees, 199,526 bytes allocated
+==4506== 
+==4506== All heap blocks were freed -- no leaks are possible
+==4506== 
+==4506== For lists of detected and suppressed errors, rerun with: -s
+==4506== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+valgrind --leak-check=full --errors-for-leak-kinds=definite,indirect --error-exitcode=1 ./bin/renderboard -i ./bin/simple.circ -o ./bin/simple.html
+==4530== Memcheck, a memory error detector
+==4530== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==4530== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
+==4530== Command: ./bin/renderboard -i ./bin/simple.circ -o ./bin/simple.html
+==4530== 
+Processed input file './bin/simple.circ' -> output './bin/simple.html'
+==4530== 
+==4530== HEAP SUMMARY:
+==4530==     in use at exit: 0 bytes in 0 blocks
+==4530==   total heap usage: 4,889 allocs, 4,889 frees, 859,889 bytes allocated
+==4530== 
+==4530== All heap blocks were freed -- no leaks are possible
+==4530== 
+==4530== For lists of detected and suppressed errors, rerun with: -s
+==4530== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

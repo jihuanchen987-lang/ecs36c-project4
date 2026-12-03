@@ -1,0 +1,10 @@
+Processed input file 'data/clock.net' -> output 'bin/clock.circ'
+-----------------------------------------------------------------
+Net Count         : 87
+Layer Count       : 13
+-----------------------------------------------------------------
+Board From Netlist: 1,946,427ns
+Route Layers      : 2,723,551,482ns
+Minimize Layers   : 75,175,354ns
+-----------------------------------------------------------------
+Total Time        : 2,800,673,363ns
