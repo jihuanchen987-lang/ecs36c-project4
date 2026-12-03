@@ -1,0 +1,97 @@
+[
+  {
+    "path": "src/AdjacencyListGraph.cpp",
+    "bytes": 22149,
+    "sha256": "78956592ddec5dba16e3ce5fc39eadb1deefca6f7f54520ab57db62cfc484f2a"
+  },
+  {
+    "path": "include/AdjacencyListGraph.h",
+    "bytes": 1927,
+    "sha256": "074fe60610b02f2f417b495b380336876137c350169d773595e9d24c5650be87"
+  },
+  {
+    "path": "src/CircuitBoard.cpp",
+    "bytes": 22172,
+    "sha256": "550141343ab515583f7b7c0c5b239dd03c20e187a6937e7a769c9238831cdda6"
+  },
+  {
+    "path": "src/CircuitLayer.cpp",
+    "bytes": 7383,
+    "sha256": "082f115427a61327bf49e3047ee9583dd17f050ac47aad8fe953f81c7332ec03"
+  },
+  {
+    "path": "src/CircuitNet.cpp",
+    "bytes": 13172,
+    "sha256": "9d91a6001bccf410aac3ff01ad6450613cba185e2fd2947f6d63adc752401609"
+  },
+  {
+    "path": "src/CircuitNetlist.cpp",
+    "bytes": 3513,
+    "sha256": "9a643d9109fd7d7337262753887201f76c2c14ae52bbf84c6a539a9ac3c04ca7"
+  },
+  {
+    "path": "include/CircuitPoints.h",
+    "bytes": 4080,
+    "sha256": "72178fc18c77e32d58a204406873b76c132c8023729a9f812574565bc3be0bc9"
+  },
+  {
+    "path": "src/CircuitTrace.cpp",
+    "bytes": 9953,
+    "sha256": "fd0a2011b540e56bfe9c8054fa96dde1b9468a12e3381b82b0058332a918b099"
+  },
+  {
+    "path": "tests/src/ExtraTest.cpp",
+    "bytes": 16248,
+    "sha256": "fd67fc61315e6b5356ddfeb699fb1c30c3e4383d253a05180c844e7decb02d63"
+  },
+  {
+    "path": "tests/src/GraphFactory.h",
+    "bytes": 468,
+    "sha256": "affbd24ab54688ce041d210d72911d455d77717efc519bc2bcfde8c5ad4ad4ba"
+  },
+  {
+    "path": "tests/src/GraphTest.cpp",
+    "bytes": 12727,
+    "sha256": "b886f93d38e906e5211c0743ce9da528bfdc06842bc0aec813bc0d7d11b7445c"
+  },
+  {
+    "path": "tests/src/GridGraphFactory.h",
+    "bytes": 418,
+    "sha256": "9e039e67cd835472df054bd2b0e6ec558df15c9a28c52a93ebcdc6dc494aabfc"
+  },
+  {
+    "path": "tests/src/GridGraphTest.cpp",
+    "bytes": 33367,
+    "sha256": "4fa48d8a1aa4b19d9a5653c5ac6623a0a34e8261b9a74656bc2474a01e29f013"
+  },
+  {
+    "path": "Makefile",
+    "bytes": 7342,
+    "sha256": "7ab4e3d39b4221b496e8eb00fde3b752d9da7061f6228187d98c5d96f412404b"
+  },
+  {
+    "path": "include/MinHeap.h",
+    "bytes": 2914,
+    "sha256": "66ed44fb7404ea1d40c99f0d7595c14854d8e5e7ae0d1bce335a6093554ddd7c"
+  },
+  {
+    "path": "tests/src/MutableGraphTest.cpp",
+    "bytes": 15077,
+    "sha256": "1d9dbb77774eef630a04df6c7c234a723d19a22d40e2bed64dfe0fb37e9191a2"
+  },
+  {
+    "path": "include/MyImplGridGraph.h",
+    "bytes": 2376,
+    "sha256": "89b764cac148e9cf47b7dd82c7580a7b8392e8ebc0a418b807e567dbe98ddbc5"
+  },
+  {
+    "path": "include/TrieMap.h",
+    "bytes": 4286,
+    "sha256": "3d3dbee8ee7ffe862740a3d18dc47b47593c881aac28770913b1b7d7e69160df"
+  },
+  {
+    "path": "src/MyImplGridGraph.cpp",
+    "bytes": 14864,
+    "sha256": "5293f291ca86956fa808e359b204d3b539347ab557463f4326d1842404cc2596"
+  }
+]
