@@ -75,9 +75,7 @@ not been checked.
 
 The instructor's Project 4 starter archive supplies interfaces, the original
 netlist implementation, utilities, command-line applications, tests, example
-boards, data, and container configuration. Changes shared by our teammate
-are listed in `DISCORD_MANIFEST.json` (hashes describe the downloaded files).
-
+boards, data, and container configuration. ared 
 The following references are carried forward from our submitted Project 3
 
 - ECS36C Discussion 11/06: adjacency-list header and graph factory.
