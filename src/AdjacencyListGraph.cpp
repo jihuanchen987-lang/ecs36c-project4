@@ -35,13 +35,10 @@ struct CAdjacencyListGraph::SImplementation{
         return id < DVertices.size() && !DDeleted[id];
     }
 
-    // Returns the total number of vertices in the graph.
     std::size_t VertexCount() const noexcept{
         return DVertices.size() - DDeleteCount;
     }
 
-    // Gets the tag associated with a vertex.
-    // Returns true if the vertex exists and its tag was retrieved.
     bool GetVertexTag(TVertexID id, TVertexTag &tag) const noexcept{
         if(VertexIDIsValid(id)){
             tag = DVertices[id].DTag;
@@ -50,9 +47,6 @@ struct CAdjacencyListGraph::SImplementation{
         return false;
     }
 
-
-    // Gets all neighboring vertices connected to the specified vertex.
-    // Returns true if the vertex exists and its neighbors were retrieved.
     bool GetVertexNeighbors(TVertexID id, std::vector<TVertexID> &neighbors) const noexcept{
         if(VertexIDIsValid(id)){
             neighbors.clear();
@@ -66,8 +60,6 @@ struct CAdjacencyListGraph::SImplementation{
         return false;
     }
 
-
-    // Checks whether an edge exists between two vertices.
     bool EdgeExists(TVertexID src, TVertexID dest) const noexcept{
         if(VertexIDIsValid(src) && VertexIDIsValid(dest)){
             for(auto &Edge : DVertices[src].DEdges){
@@ -79,9 +71,6 @@ struct CAdjacencyListGraph::SImplementation{
         return false;
     }
 
-
-    // Gets the weight of an edge between two vertices.
-    // Returns true if the edge exists and its weight was retrieved.
     bool GetEdgeWeight(TVertexID src, TVertexID dest, double &weight) const noexcept{
         if(VertexIDIsValid(src) && VertexIDIsValid(dest)){
             for(auto &Edge : DVertices[src].DEdges){
@@ -94,9 +83,6 @@ struct CAdjacencyListGraph::SImplementation{
         return false;
     }
 
-
-    // Performs an unweighted breadth-first search starting at the specified vertex.
-    // Calls the callback for each visited vertex.
     void BreadthFirstSearchUnweighted(TVertexID start, const TTraversalFunction &callback) const noexcept{
         std::deque<TVertexID> Horizon;
         std::vector<bool> Visited(DVertices.size(),false);
@@ -112,7 +98,7 @@ struct CAdjacencyListGraph::SImplementation{
                 auto CurrentParent = Parent[Current];
                 auto Control = callback(Current,CurrentParent,CurrentDepth,std::numeric_limits<double>::quiet_NaN());
                 if(Control == EGraphTraversal::Continue){
-                    // add neighbors
+
                     for(auto &Edge : DVertices[Current].DEdges){
                         if(VertexIDIsValid(Edge.DDestination) && !Visited[Edge.DDestination]){
                             Visited[Edge.DDestination] = true;
@@ -128,7 +114,6 @@ struct CAdjacencyListGraph::SImplementation{
             }
         }
     }
-
 
     bool DepthFirstSearchInternal(TVertexID id, TVertexID parent, std::size_t depth, std::vector<bool> &visited, const TTraversalFunction &callback) const noexcept{
         visited[id] = true;
@@ -148,8 +133,6 @@ struct CAdjacencyListGraph::SImplementation{
         return true;
     }
 
-    // Performs a depth-first search starting at the specified vertex.
-    // Calls the callback for each visited vertex.
     void DepthFirstSearch(TVertexID start, const TTraversalFunction &callback) const noexcept{
         std::vector<bool> Visited(DVertices.size(),false);
         if(VertexIDIsValid(start)){
@@ -157,8 +140,7 @@ struct CAdjacencyListGraph::SImplementation{
         }
     }
 
-    // Performs a weighted breadth-first search starting at the specified vertex.
-    // Returns true if the search completes successfully.
+    // Dijkstra with the custom binary min heap.
     bool BreadthFirstSearchWeighted(TVertexID start, const TTraversalFunction &callback) const noexcept{
         if(!VertexIDIsValid(start)){
         return false;
@@ -172,8 +154,7 @@ struct CAdjacencyListGraph::SImplementation{
                 }
             }
         }
-        // Dijkstra's algorithm (Lecture Notes 5) using our own min heap
-        // (std::priority_queue is not allowed)
+
         CMinHeap<double,TVertexID> Horizon;
         std::vector<bool> Visited(DVertices.size(),false);
         std::vector<double> Distance(DVertices.size(),std::numeric_limits<double>::infinity());
@@ -209,9 +190,6 @@ struct CAdjacencyListGraph::SImplementation{
         return true;
     }
 
-
-    // Visits every vertex in the graph, calling the callback for each one.
-    // Returns true if the traversal completes successfully.
     bool ForEach(const TTraversalFunction &callback) const noexcept{
         for(TVertexID Index = 0; Index < DVertices.size(); Index++){
             if(VertexIDIsValid(Index)){
@@ -224,10 +202,6 @@ struct CAdjacencyListGraph::SImplementation{
         return true;
     }
 
-
-
-    // Adds a new vertex with the specified tag.
-    // Returns the ID assigned to the new vertex.
     TVertexID AddVertex(TVertexTag tag) noexcept{
         TVertexID NewID = DVertices.size();
         DVertices.push_back({{},tag});
@@ -235,9 +209,6 @@ struct CAdjacencyListGraph::SImplementation{
         return NewID;
     }
 
-
-    // Removes the specified vertex from the graph.
-    // Returns true if the vertex was successfully removed.
     bool RemoveVertex(TVertexID id) noexcept{
         if(VertexIDIsValid(id)){
             DDeleted[id] = true;
@@ -247,9 +218,6 @@ struct CAdjacencyListGraph::SImplementation{
         return false;
     }
 
-
-    // Changes the tag associated with the specified vertex.
-    // Returns true if the vertex exists and its tag was updated.
     bool SetVertexTag(TVertexID id, TVertexTag tag) noexcept{
         if(VertexIDIsValid(id)){
             DVertices[id].DTag = tag;
@@ -258,11 +226,6 @@ struct CAdjacencyListGraph::SImplementation{
         return false;
     }
 
-
-    // Adds an edge between two vertices with the specified weight.
-    // If bidir is true, the edge is added in both directions.
-    // If no weight is provided, EdgeWeightInvalid is used.
-    // Returns true if the edge was successfully added.
     bool AddEdge(TVertexID src, TVertexID dest, double weight = EdgeWeightInvalid, bool bidir = true) noexcept{
         if(VertexIDIsValid(src) && VertexIDIsValid(dest)){
             DVertices[src].DEdges.push_back({dest,weight});
@@ -274,24 +237,18 @@ struct CAdjacencyListGraph::SImplementation{
         return false;
     }
 
-
-    // Removes the edge between two vertices.
-    // Returns true if the edge was successfully removed.
     bool RemoveEdge(TVertexID src, TVertexID dest) noexcept{
         if(VertexIDIsValid(src) && VertexIDIsValid(dest)){
             for(std::size_t Index = 0; Index < DVertices[src].DEdges.size(); Index++){
                 if(DVertices[src].DEdges[Index].DDestination == dest){
                     DVertices[src].DEdges.erase(DVertices[src].DEdges.begin() + Index);
                     return true;
-                } 
+                }
             }
         }
         return false;
     }
 
-
-    // Changes the weight of an existing edge.
-    // Returns true if the edge exists and its weight was updated.
     bool SetEdgeWeight(TVertexID src, TVertexID dest, double weight) noexcept{
         if(VertexIDIsValid(src) && VertexIDIsValid(dest)){
             for(auto &Edge : DVertices[src].DEdges){
@@ -304,20 +261,13 @@ struct CAdjacencyListGraph::SImplementation{
         return false;
     }
 
-
-    // ------------------------------------------------------------------
-    // Graph coloring (greedy order + backtracking)
-    // ------------------------------------------------------------------
-    // Value used for a vertex that has no color yet
     constexpr static std::size_t NoColor = std::numeric_limits<std::size_t>::max();
 
-    // Backtracking search: colors the vertices in order one at a time. For each
-    // vertex try every color that no neighbor uses; if the rest of the vertices
-    // can not be colored, undo the color and try the next one.
+    // Backtrack when a color choice prevents coloring the remaining vertices.
     static bool ColorSearch(const std::vector<std::vector<std::size_t>> &adjacent, const std::vector<std::size_t> &order,
                             std::size_t position, std::size_t colorlimit, std::vector<std::size_t> &colors){
         if(position == order.size()){
-            return true; // every vertex has a color
+            return true;
         }
         auto Vertex = order[position];
         for(std::size_t Color = 0; Color < colorlimit; Color++){
@@ -335,16 +285,12 @@ struct CAdjacencyListGraph::SImplementation{
             if(ColorSearch(adjacent,order,position + 1,colorlimit,colors)){
                 return true;
             }
-            colors[Vertex] = NoColor; // backtrack
+            colors[Vertex] = NoColor;
         }
         return false;
     }
 
-    // Attempts to color the graph with at most maxcolors (tags become the colors 0..maxcolors-1).
-    // keepcurrent - vertices that already have a tag less than maxcolors keep that color
-    //               (used to start from a clique that was already colored)
-    // keepbest    - after a coloring is found keep trying one less color and keep the best one
-    // Returns true if a coloring was found, otherwise the tags are not changed.
+    // Preserve fixed tags when requested, then try smaller color limits.
     bool ColorVertices(std::size_t maxcolors, bool keepcurrent, bool keepbest) noexcept{
         std::vector<TVertexID> Vertices;
         std::vector<std::size_t> LocalIndex(DVertices.size(),NoColor);
@@ -355,12 +301,12 @@ struct CAdjacencyListGraph::SImplementation{
             }
         }
         if(Vertices.empty()){
-            return true; // nothing to color
+            return true;
         }
         if(maxcolors == 0){
             return false;
         }
-        // Undirected neighbor lists (an edge in either direction means different colors)
+
         std::vector<std::vector<std::size_t>> Adjacent(Vertices.size());
         for(std::size_t Local = 0; Local < Vertices.size(); Local++){
             for(auto &Edge : DVertices[Vertices[Local]].DEdges){
@@ -375,7 +321,7 @@ struct CAdjacencyListGraph::SImplementation{
             std::sort(Neighbors.begin(),Neighbors.end());
             Neighbors.erase(std::unique(Neighbors.begin(),Neighbors.end()),Neighbors.end());
         }
-        // Colors that are kept from the current tags
+
         std::vector<std::size_t> FixedColors(Vertices.size(),NoColor);
         std::size_t FixedUsed = 0;
         if(keepcurrent){
@@ -386,7 +332,7 @@ struct CAdjacencyListGraph::SImplementation{
                     FixedUsed = std::max(FixedUsed,Tag + 1);
                 }
             }
-            // Two kept neighbors with the same color can never work
+
             for(std::size_t Local = 0; Local < Vertices.size(); Local++){
                 if(FixedColors[Local] == NoColor){
                     continue;
@@ -398,7 +344,7 @@ struct CAdjacencyListGraph::SImplementation{
                 }
             }
         }
-        // Greedy coloring order: vertices with the most neighbors first
+
         std::vector<std::size_t> Order;
         for(std::size_t Local = 0; Local < Vertices.size(); Local++){
             if(FixedColors[Local] == NoColor){
@@ -411,7 +357,7 @@ struct CAdjacencyListGraph::SImplementation{
             }
             return a < b;
         });
-        // Never need more colors than vertices
+
         std::size_t ColorLimit = std::max(std::min(maxcolors,Vertices.size()),FixedUsed);
         std::vector<std::size_t> Colors = FixedColors;
         if(!ColorSearch(Adjacent,Order,0,ColorLimit,Colors)){
@@ -420,8 +366,7 @@ struct CAdjacencyListGraph::SImplementation{
         std::vector<std::size_t> BestColors = Colors;
         std::size_t BestCount = *std::max_element(BestColors.begin(),BestColors.end()) + 1;
         if(keepbest){
-            // Refine: try again with one less color until it fails.
-            // The kept colors are always used, so we can not go below them.
+
             std::size_t LowerBound = std::max<std::size_t>(FixedUsed,1);
             while(BestCount > LowerBound){
                 Colors = FixedColors;
@@ -444,121 +389,70 @@ CAdjacencyListGraph::CAdjacencyListGraph(const std::vector<CGraph::TVertexTag>& 
     DImplementation = std::make_unique<SImplementation>(tags,edges);
 }
 
-
-// Virtual destructor for proper cleanup of derived graph classes.
 CAdjacencyListGraph::~CAdjacencyListGraph(){
 
 }
 
-
-// Returns the total number of vertices in the graph.
 std::size_t CAdjacencyListGraph::VertexCount() const noexcept{
     return DImplementation->VertexCount();
 }
 
-
-// Gets the tag associated with a vertex.
-// Returns true if the vertex exists and its tag was retrieved.
 bool CAdjacencyListGraph::GetVertexTag(TVertexID id, TVertexTag &tag) const noexcept{
     return DImplementation->GetVertexTag(id,tag);
 }
 
-
-// Gets all neighboring vertices connected to the specified vertex.
-// Returns true if the vertex exists and its neighbors were retrieved.
 bool CAdjacencyListGraph::GetVertexNeighbors(TVertexID id, std::vector<TVertexID> &neighbors) const noexcept{
     return DImplementation->GetVertexNeighbors(id,neighbors);
 }
 
-
-// Checks whether an edge exists between two vertices.
 bool CAdjacencyListGraph::EdgeExists(TVertexID src, TVertexID dest) const noexcept{
     return DImplementation->EdgeExists(src,dest);
 }
 
-
-// Gets the weight of an edge between two vertices.
-// Returns true if the edge exists and its weight was retrieved.
 bool CAdjacencyListGraph::GetEdgeWeight(TVertexID src, TVertexID dest, double &weight) const noexcept{
     return DImplementation->GetEdgeWeight(src,dest,weight);
 }
 
-
-// Performs an unweighted breadth-first search starting at the specified vertex.
-// Calls the callback for each visited vertex.
 void CAdjacencyListGraph::BreadthFirstSearchUnweighted(TVertexID start, const TTraversalFunction &callback) const noexcept{
     DImplementation->BreadthFirstSearchUnweighted(start,callback);
 }
 
-
-// Performs a depth-first search starting at the specified vertex.
-// Calls the callback for each visited vertex.
 void CAdjacencyListGraph::DepthFirstSearch(TVertexID start, const TTraversalFunction &callback) const noexcept{
     DImplementation->DepthFirstSearch(start,callback);
 }
 
-
-// Performs a weighted breadth-first search starting at the specified vertex.
-// Returns true if the search completes successfully.
 bool CAdjacencyListGraph::BreadthFirstSearchWeighted(TVertexID start, const TTraversalFunction &callback) const noexcept{
     return DImplementation->BreadthFirstSearchWeighted(start,callback);
 }
 
-
-// Visits every vertex in the graph, calling the callback for each one.
-// Returns true if the traversal completes successfully.
 bool CAdjacencyListGraph::ForEach(const TTraversalFunction &callback) const noexcept{
     return DImplementation->ForEach(callback);
 }
 
-
-
-// Adds a new vertex with the specified tag.
-// Returns the ID assigned to the new vertex.
 CGraph::TVertexID CAdjacencyListGraph::AddVertex(TVertexTag tag) noexcept{
     return DImplementation->AddVertex(tag);
 }
 
-
-// Removes the specified vertex from the graph.
-// Returns true if the vertex was successfully removed.
 bool CAdjacencyListGraph::RemoveVertex(TVertexID id) noexcept{
     return DImplementation->RemoveVertex(id);
 }
 
-
-// Changes the tag associated with the specified vertex.
-// Returns true if the vertex exists and its tag was updated.
 bool CAdjacencyListGraph::SetVertexTag(TVertexID id, TVertexTag tag) noexcept{
     return DImplementation->SetVertexTag(id,tag);
 }
 
-
-// Adds an edge between two vertices with the specified weight.
-// If bidir is true, the edge is added in both directions.
-// If no weight is provided, EdgeWeightInvalid is used.
-// Returns true if the edge was successfully added.
 bool CAdjacencyListGraph::AddEdge(TVertexID src, TVertexID dest, double weight, bool bidir) noexcept{
     return DImplementation->AddEdge(src,dest,weight,bidir);
 }
 
-
-// Removes the edge between two vertices.
-// Returns true if the edge was successfully removed.
 bool CAdjacencyListGraph::RemoveEdge(TVertexID src, TVertexID dest) noexcept{
     return DImplementation->RemoveEdge(src,dest);
 }
 
-
-// Changes the weight of an existing edge.
-// Returns true if the edge exists and its weight was updated.
 bool CAdjacencyListGraph::SetEdgeWeight(TVertexID src, TVertexID dest, double weight) noexcept{
     return DImplementation->SetEdgeWeight(src,dest,weight);
 }
 
-
-// Attempts to color the graph with at most maxcolors.
-// Returns true if every vertex was given a color (stored in the tag).
 bool CAdjacencyListGraph::ColorVertices(std::size_t maxcolors, bool keepcurrent, bool keepbest) noexcept{
     return DImplementation->ColorVertices(maxcolors,keepcurrent,keepbest);
 }

@@ -4,8 +4,7 @@
 
 Measurements were collected in the supplied Linux development container, using
 the Makefile's `-O0 -std=c++20` build. Each input was measured once, without
-`--reroute` and without Valgrind. Raw results are retained in
-`simple_timing.txt`, `countdown_timing.txt`, and `clock_timing.txt`.
+`--reroute` and without Valgrind.
 
 | System | CPU EPS |
 |--------|---------|
@@ -19,7 +18,7 @@ the Makefile's `-O0 -std=c++20` build. Each input was measured once, without
 Instructor-to-student time scaling is 5671.61 / 454.41. All instructor **time**
 cells below are multiplied by this factor and rounded to the nearest ns.
 Counts are unchanged. CPU EPS is from a single-thread sysbench run with
-`--cpu-max-prime=20000`; its raw output is in `sysbench_student.txt`.
+`--cpu-max-prime=20000`.
 
 | File | I Nets | I Layers | I Net Time (ns) | I Route Time (ns) | I Layers Time (ns) | S Nets | S Layers | S Net Time (ns) | S Route Time (ns) | S Layers Time (ns) |
 |------|--------|----------|-----------------|-------------------|--------------------|--------|----------|-----------------|-------------------|--------------------|

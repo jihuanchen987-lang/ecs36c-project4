@@ -5,10 +5,9 @@
 #include <utility>
 
 struct CCircuitLayer::SImplementation{
-    std::vector<CCircuitNet> DNets;                          // nets in the order they were added
-    CTrieMap<TCircuitName, std::size_t> DNameToIndex;        // symbol table: net name -> index in DNets
-
-    // Returns true if any net in the layer already has a pin at the location
+    std::vector<CCircuitNet> DNets;
+    CTrieMap<TCircuitName, std::size_t> DNameToIndex;
+    // Pin locations must be unique across the layer.
     bool LocationHasPin(const SCircuitLocation &location) const{
         for(const auto &Net : DNets){
             for(std::size_t PinIndex = 0; PinIndex < Net.PinCount(); PinIndex++){
@@ -21,7 +20,6 @@ struct CCircuitLayer::SImplementation{
         return false;
     }
 
-    // Total pins of every net
     std::size_t PinCount() const{
         std::size_t Count = 0;
         for(const auto &Net : DNets){
@@ -30,7 +28,6 @@ struct CCircuitLayer::SImplementation{
         return Count;
     }
 
-    // The pins are numbered net by net, in the order the nets were added
     bool PinLocation(std::size_t index, SCircuitLocation &location) const{
         for(const auto &Net : DNets){
             if(index < Net.PinCount()){
@@ -57,8 +54,6 @@ struct CCircuitLayer::SImplementation{
         return true;
     }
 
-    // Adds a pin to the named net (the net is created if needed).
-    // Fails if any net already has a pin at that location.
     bool AddPin(const TCircuitName &name, const SCircuitLocation &location){
         if(name.empty() || LocationHasPin(location)){
             return false;
@@ -91,7 +86,7 @@ struct CCircuitLayer::SImplementation{
         return false;
     }
 
-    // Adds a net. If the name already exists it is merged only when allowmerge is true.
+    // Merge pins and traces only when the caller allows an existing net name.
     bool AddCircuitNet(const CCircuitNet &net, bool allowmerge){
         if(net.Name().empty()){
             return false;
@@ -105,13 +100,13 @@ struct CCircuitLayer::SImplementation{
             for(std::size_t PinIndex = 0; PinIndex < net.PinCount(); PinIndex++){
                 SCircuitLocation Pin;
                 if(net.PinLocation(PinIndex,Pin)){
-                    Existing.AddPinLocation(Pin);   // duplicates are rejected by the net
+                    Existing.AddPinLocation(Pin);
                 }
             }
             for(std::size_t TraceIndex = 0; TraceIndex < net.TraceCount(); TraceIndex++){
                 CCircuitTrace Trace;
                 if(net.Trace(TraceIndex,Trace)){
-                    Existing.AddTrace(Trace);       // duplicates are rejected by the net
+                    Existing.AddTrace(Trace);
                 }
             }
             return true;
@@ -121,7 +116,7 @@ struct CCircuitLayer::SImplementation{
         return true;
     }
 
-    // Two nets are shorted if they use the same point (pin or elaborated trace step)
+    // Shared doubled-grid points also detect crossings between diagonal traces.
     bool GetShortedNets(std::vector<std::pair<TCircuitName,TCircuitName>> &nets) const{
         nets.clear();
         auto Shorted = CircuitShortedMatrix(DNets);
@@ -135,8 +130,7 @@ struct CCircuitLayer::SImplementation{
         return !nets.empty();
     }
 
-    // A net is broken if its pins are not all connected by its traces.
-    // A net with one (or no) pin and no traces does not need routing so it is not broken.
+    // Nets with fewer than two pins need no connecting trace.
     bool GetBrokenNets(std::vector<TCircuitName> &nets) const{
         nets.clear();
         for(const auto &Net : DNets){

@@ -15,7 +15,6 @@ struct CCircuitBoard::SImplementation{
     std::vector<CCircuitLayer> DLayers;
     std::size_t DPerimeter = DefaultPerimeter;
 
-    // Part of the board that traces are allowed to use. Grid (0,0) is board (DOriginX,DOriginY).
     struct SRoutingArea{
         TCircuitCoordinate DOriginX = 0;
         TCircuitCoordinate DOriginY = 0;
@@ -23,12 +22,10 @@ struct CCircuitBoard::SImplementation{
         TGridCoordinate DHeight = 0;
     };
 
-    // VCC and GND have their own planes and NC is not connected, so they are never routed
     static bool IsRoutedCircuit(const TCircuitName &name){
         return name != CircuitNameVCC && name != CircuitNameGound && name != CircuitNameNoConnection;
     }
 
-    // Returns the largest X and Y of all pins (false if there are no pins)
     bool PinExtents(SCircuitLocation &minimum, SCircuitLocation &maximum) const{
         bool Found = false;
         for(std::size_t Circuit = 0; Circuit < DNetlist.CircuitCount(); Circuit++){
@@ -58,7 +55,6 @@ struct CCircuitBoard::SImplementation{
         return {Maximum.DX + DPerimeter, Maximum.DY + DPerimeter};
     }
 
-    // The perimeter is allowed on every side of the pins (but can not go below 0)
     SRoutingArea RoutingArea() const{
         SRoutingArea Area;
         SCircuitLocation Minimum{0,0}, Maximum{0,0};
@@ -85,8 +81,7 @@ struct CCircuitBoard::SImplementation{
         return {GridLocation.DX + area.DOriginX, GridLocation.DY + area.DOriginY};
     }
 
-    // For every grid vertex stores which circuit has a pin there (NoOwner if none).
-    // Pins of every circuit (including VCC, GND and NC) are obstacles for other nets.
+    // All pins, including VCC, GND, and NC, block other circuits.
     std::vector<std::size_t> PinOwners(const CMyImplGridGraph &grid, const SRoutingArea &area) const{
         std::vector<std::size_t> Owners(grid.VertexCount(),NoOwner);
         for(std::size_t Circuit = 0; Circuit < DNetlist.CircuitCount(); Circuit++){
@@ -103,20 +98,11 @@ struct CCircuitBoard::SImplementation{
         return Owners;
     }
 
-    // Index of a doubled point (see CircuitPoints.h) inside the routing area
     static std::size_t DoubledIndex(const SRoutingArea &area, TCircuitCoordinate x2, TCircuitCoordinate y2){
         return (y2 - area.DOriginY * 2) * (area.DWidth * 2) + (x2 - area.DOriginX * 2);
     }
 
-    // Routes one net on the grid and fills net with the traces.
-    // A single weighted BFS (Dijkstra) from the first pin finds the shortest
-    // path to every other pin; the paths form a tree. Pins of other circuits
-    // are obstacles: the search does not go past them (SkipNeighbors).
-    // If blocked is not empty it marks the (doubled) points already used by
-    // other traces; a vertex on a used point, or reached by a step whose middle
-    // is used (crossing another diagonal step), is also an obstacle.
-    // The tree is split into traces between "terminal" vertices (pins and
-    // vertices where the tree branches) so the traces meet at their endpoints.
+    // One Dijkstra search connects the source pin to the remaining pins.
     static bool RouteNet(const CMyImplGridGraph &grid, const SRoutingArea &area, const std::vector<std::size_t> &pinowners,
                          const std::vector<bool> &blocked, std::size_t circuit, const TCircuitName &name, const std::vector<SCircuitLocation> &pins, CCircuitNet &net){
         net = CCircuitNet();
@@ -125,7 +111,7 @@ struct CCircuitBoard::SImplementation{
             net.AddPinLocation(Pin);
         }
         if(pins.size() < 2){
-            return true; // nothing to connect
+            return true;
         }
         auto VertexCount = grid.VertexCount();
         std::vector<bool> IsPin(VertexCount,false);
@@ -146,17 +132,17 @@ struct CCircuitBoard::SImplementation{
         grid.BreadthFirstSearchWeighted(Source,[&](CGraph::TVertexID id, CGraph::TVertexID parent, std::size_t, double){
             Parent[id] = parent;
             if(pinowners[id] != NoOwner && pinowners[id] != circuit){
-                return CGraph::EGraphTraversal::SkipNeighbors; // can not go through another circuit's pin
+                return CGraph::EGraphTraversal::SkipNeighbors;
             }
             if(!blocked.empty()){
                 auto Location = VertexToLocation(grid,area,id);
                 if(blocked[DoubledIndex(area,Location.DX * 2,Location.DY * 2)]){
-                    return CGraph::EGraphTraversal::SkipNeighbors; // point already used by another trace
+                    return CGraph::EGraphTraversal::SkipNeighbors;
                 }
                 if(parent != CGraph::VertexIDInvalid){
                     auto From = VertexToLocation(grid,area,parent);
                     if(blocked[DoubledIndex(area,From.DX + Location.DX,From.DY + Location.DY)]){
-                        return CGraph::EGraphTraversal::SkipNeighbors; // step crosses another trace
+                        return CGraph::EGraphTraversal::SkipNeighbors;
                     }
                 }
             }
@@ -172,7 +158,8 @@ struct CCircuitBoard::SImplementation{
         if(FoundCount < TargetCount){
             return false;
         }
-        // Build the tree from every pin back to the source
+
+        // Collect the shared path tree before splitting it at pins and branches.
         std::vector<bool> InTree(VertexCount,false);
         std::vector<std::size_t> Degree(VertexCount,0);
         std::vector<CGraph::TVertexID> TreeVertices;
@@ -191,7 +178,7 @@ struct CCircuitBoard::SImplementation{
         auto IsTerminal = [&](CGraph::TVertexID vertex){
             return IsPin[vertex] || Degree[vertex] != 2;
         };
-        // Walk up from every terminal to the next terminal, each walk is one trace
+
         for(auto Vertex : TreeVertices){
             if(Vertex == Source || !IsTerminal(Vertex)){
                 continue;
@@ -209,7 +196,6 @@ struct CCircuitBoard::SImplementation{
         return true;
     }
 
-    // Gets the pins of a circuit from the netlist
     std::vector<SCircuitLocation> CircuitPins(std::size_t circuit) const{
         std::vector<SCircuitLocation> Pins;
         for(std::size_t Pin = 0; Pin < DNetlist.PinCount(circuit); Pin++){
@@ -221,7 +207,6 @@ struct CCircuitBoard::SImplementation{
         return Pins;
     }
 
-    // Makes one layer for every routed circuit (only the pins, no traces)
     void CreateInitialLayers(){
         DLayers.clear();
         for(std::size_t Circuit = 0; Circuit < DNetlist.CircuitCount(); Circuit++){
@@ -237,7 +222,6 @@ struct CCircuitBoard::SImplementation{
         }
     }
 
-    // Routes every circuit on its own layer
     bool CreateLayerNets(){
         DLayers.clear();
         auto Area = RoutingArea();
@@ -258,12 +242,11 @@ struct CCircuitBoard::SImplementation{
             DLayers.push_back(Layer);
         }
         if(DLayers.empty()){
-            return false; // nothing to route
+            return false;
         }
         return AllRouted;
     }
 
-    // Gets every net from every layer
     std::vector<CCircuitNet> AllNets() const{
         std::vector<CCircuitNet> Nets;
         for(const auto &Layer : DLayers){
@@ -277,8 +260,7 @@ struct CCircuitBoard::SImplementation{
         return Nets;
     }
 
-    // Greedy search for a large clique (every vertex connected to every other).
-    // Start from each vertex and keep adding neighbors that connect to the whole clique.
+    // A greedy clique supplies fixed distinct colors, not necessarily a maximum clique.
     static std::vector<CGraph::TVertexID> FindLargeClique(const CAdjacencyListGraph &graph){
         std::size_t Count = graph.VertexCount();
         std::vector<std::vector<CGraph::TVertexID>> Neighbors(Count);
@@ -294,7 +276,7 @@ struct CCircuitBoard::SImplementation{
         std::vector<CGraph::TVertexID> Best;
         for(CGraph::TVertexID Start = 0; Start < Count; Start++){
             if(Neighbors[Start].size() + 1 <= Best.size()){
-                continue; // can not beat the best clique
+                continue;
             }
             std::vector<CGraph::TVertexID> Clique{Start};
             auto Candidates = Neighbors[Start];
@@ -318,10 +300,7 @@ struct CCircuitBoard::SImplementation{
         return Best;
     }
 
-    // Layer minimization as graph coloring: one vertex per net, an edge between
-    // two nets that would short if they were on the same layer. The colors are
-    // the layers. The largest clique is colored first (it needs different colors
-    // anyway) and then the backtracking coloring finds the fewest colors.
+    // Color the conflict graph so intersecting nets stay on separate layers.
     bool MinimizeLayers(){
         if(DLayers.empty()){
             return false;
@@ -361,7 +340,6 @@ struct CCircuitBoard::SImplementation{
         return true;
     }
 
-    // Marks every (doubled) point used by the net, the same points used to find shorts
     static void MarkNetPoints(const SRoutingArea &area, const CCircuitNet &net, std::vector<bool> &used){
         std::vector<SCircuitLocation> Points;
         CircuitNetPoints(net,Points);
@@ -375,11 +353,7 @@ struct CCircuitBoard::SImplementation{
         }
     }
 
-    // Extra optimization after MinimizeLayers: try to empty a layer by moving
-    // each of its nets onto another layer. The net is routed again with the same
-    // Dijkstra search, but the points used by the nets already on that layer
-    // are obstacles too, so the new route goes around them.
-    // Repeats until no layer can be removed.
+    // Try to empty a layer by rerouting its nets around occupied points.
     bool RerouteAndOptimizeLayers(){
         if(DLayers.empty()){
             return false;
@@ -390,7 +364,7 @@ struct CCircuitBoard::SImplementation{
         bool Removed = true;
         while(Removed && DLayers.size() > 1){
             Removed = false;
-            // Try the layers with the fewest nets first
+
             std::vector<std::size_t> Order(DLayers.size());
             for(std::size_t Index = 0; Index < Order.size(); Index++){
                 Order[Index] = Index;
@@ -408,7 +382,7 @@ struct CCircuitBoard::SImplementation{
                         Trial.push_back(DLayers[Index]);
                     }
                 }
-                // Points used by the traces of each trial layer (filled when first needed)
+
                 std::vector<std::vector<bool>> Used(Trial.size());
                 bool AllMoved = true;
                 for(std::size_t NetIndex = 0; NetIndex < DLayers[RemoveIndex].NetCount() && AllMoved; NetIndex++){
@@ -433,7 +407,7 @@ struct CCircuitBoard::SImplementation{
                         if(!RouteNet(Grid,Area,Owners,Used[LayerIndex],Circuit,Net.Name(),CircuitPins(Circuit),Rerouted)){
                             continue;
                         }
-                        // Double check with the layer's own short test
+
                         CCircuitLayer Check = Trial[LayerIndex];
                         Check.AddCircuitNet(Rerouted);
                         std::vector<std::pair<TCircuitName,TCircuitName>> ShortedNets;

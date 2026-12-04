@@ -1,3 +1,0 @@
-Board 'bin/simple.circ' has no broken or shorted nets!
-Board 'bin/countdown.circ' has no broken or shorted nets!
-Board 'bin/clock.circ' has no broken or shorted nets!

@@ -52,7 +52,7 @@ bool CCircuitNet::PinLocation(std::size_t index, SCircuitLocation &location) con
 
 bool CCircuitNet::AddPinLocation(const SCircuitLocation &location) {
     if (std::find(DImplementation->DPins.begin(), DImplementation->DPins.end(), location) != DImplementation->DPins.end()) {
-        return false; // Pin already exists
+        return false;
     }
     DImplementation->DPins.push_back(location);
     return true;
@@ -69,11 +69,11 @@ bool CCircuitNet::Trace(std::size_t index, CCircuitTrace &trace) const {
 }
 bool CCircuitNet::AddTrace(const CCircuitTrace &trace) {
     if (trace.Name() != DImplementation->DName) {
-        return false; // Trace name does not match net name
+        return false;
     }
     for (const auto &existing : DImplementation->DTraces) {
         if (existing.EdgeCount() != trace.EdgeCount()) {
-            continue; // Different number of edges, cannot be the same trace
+            continue;
         }
         bool same = true;
         for (std::size_t i = 0; i < trace.EdgeCount(); ++i) {
@@ -88,16 +88,17 @@ bool CCircuitNet::AddTrace(const CCircuitTrace &trace) {
             }
         }
             if (same) {
-                return false; // Found a trace with the same edges, cannot add duplicate
+                return false;
             }
         }
         DImplementation->DTraces.push_back(trace);
         return true;
     }
+// Check that every pin is reachable through the trace endpoints.
 bool CCircuitNet::IsBroken() const {
     const auto &trace = DImplementation->DTraces;
     if (trace.empty()) {
-        return true; // No traces means the net is broken
+        return true;
     }
     std::vector<SCircuitLocation> Locations;
     std::vector<std::pair<std::size_t, std::size_t>> Links;
@@ -112,16 +113,16 @@ bool CCircuitNet::IsBroken() const {
 
     for (const auto &trace : trace) {
         if (trace.IsBroken()) {
-            return true; // Found a broken trace
+            return true;
         }
         for (std::size_t i = 0; i < trace.EdgeCount(); ++i) {
             SCircuitTraceEdge edge;
             trace.Edge(i, edge);
-            Links.emplace_back(getIndex(edge.DSource), getIndex(edge.DDestination));    
+            Links.emplace_back(getIndex(edge.DSource), getIndex(edge.DDestination));
         }
     }
     if (DImplementation->DPins.empty()) {
-        return false; // No pins means the net is broken
+        return false;
     }
     std::vector<std::vector<std::size_t>> adjacency(Locations.size());
     for (const auto &[a, b] : Links) {
@@ -131,7 +132,7 @@ bool CCircuitNet::IsBroken() const {
     auto firstPin = std::find(
         Locations.begin(), Locations.end(), DImplementation->DPins.front());
     if (firstPin == Locations.end()) {
-        return true; // First pin not found in locations, net is broken
+        return true;
     }
     std::vector<bool> visited(Locations.size(), false);
     std::vector<std::size_t> pending;
@@ -149,30 +150,30 @@ bool CCircuitNet::IsBroken() const {
         for (const auto &pin : DImplementation->DPins) {
             auto it = std::find(Locations.begin(), Locations.end(), pin);
             if (it == Locations.end()) {
-                return true; // Pin not found in locations, net is broken
+                return true;
             }
             const auto index = static_cast<std::size_t>(it - Locations.begin());
             if (!visited[index]) {
-                return true; // Pin not reachable, net is broken
+                return true;
             }
         }
-    return false; // All pins are reachable, net is not broken
+    return false;
 }
 bool CCircuitNet::Fix() {
     if (DImplementation->DTraces.empty()) {
-        return false; // No traces to fix
+        return false;
     }
     bool fixedAll = true;
     for (auto &trace : DImplementation->DTraces) {
         if (trace.IsBroken() && !trace.Fix()) {
-            fixedAll = false; // Found a trace that could not be fixed
+            fixedAll = false;
         }
     }
     return fixedAll && !IsBroken();
 }
 bool CCircuitNet::ElaborateTraces() {
     if (DImplementation->DTraces.empty()) {
-        return false; // No traces to elaborate
+        return false;
     }
     for (auto &trace : DImplementation->DTraces) {
         CCircuitTrace expanded = trace.Elaborate();
@@ -180,10 +181,11 @@ bool CCircuitNet::ElaborateTraces() {
     }
     return true;
 }
+// Split at intersections, remove duplicate segments, and join nonterminal paths.
 bool CCircuitNet::SimplifyTraces() {
     const auto &oldTraces = DImplementation->DTraces;
     if (oldTraces.empty()) {
-        return false; // No traces to simplify
+        return false;
     }
     std::vector<SCircuitTraceEdge> segments;
     for (const auto &trace : oldTraces) {
@@ -205,17 +207,17 @@ bool CCircuitNet::SimplifyTraces() {
     };
     auto addLink = [&](const SCircuitLocation &a, const SCircuitLocation &b) {
        if (a == b) {
-            return; // Ignore self-links
+            return;
         }
         const auto ai = getIndex(a);
         const auto bi = getIndex(b);
         for (const auto &link : links) {
             if ((link.first == ai && link.second == bi) || (link.first == bi && link.second == ai)) {
-                return; // Link already exists
+                return;
             }
         }
         links.emplace_back(ai, bi);
-    };  
+    };
     for (std::size_t i = 0; i < segments.size(); ++i) {
         const auto &edge = segments[i];
         const long double ax = edge.DSource.DX;
@@ -227,8 +229,8 @@ bool CCircuitNet::SimplifyTraces() {
         cuts.push_back({1, edge.DDestination});
         for (std::size_t j = 0; j < segments.size(); ++j) {
             if (i == j) {
-                continue; // Skip self
-            }   
+                continue;
+            }
         const auto &other = segments[j];
         const long double cx = other.DSource.DX;
         const long double cy = other.DSource.DY;
@@ -239,7 +241,7 @@ bool CCircuitNet::SimplifyTraces() {
         const long double qy = cy - ay;
 
                 if (denominator == 0) {
-                        // 平行时，如果共线，就把对方落在线段上的端点作为切分点
+
                         if (qx * ry - qy * rx == 0) {
                             auto addCollinearCut = [&](const SCircuitLocation &point) {
                                 long double t;
@@ -287,19 +289,19 @@ bool CCircuitNet::SimplifyTraces() {
         adjacency[b].push_back(a);
     }
     auto isTerminal = [&](std::size_t index) {
-        return adjacency[index].size() != 2 || 
+        return adjacency[index].size() != 2 ||
             std::find(DImplementation->DPins.begin(), DImplementation->DPins.end(), locations[index]) != DImplementation->DPins.end();
     };
     std::vector<bool> used(links.size(), false);
     std::vector<CCircuitTrace> simplified;
     for (std::size_t start = 0; start < locations.size(); ++start) {
         if (!isTerminal(start)) {
-            continue; // Not a terminal node
+            continue;
         }
         for (std::size_t first = 0; first < links.size(); ++first) {
             if (used[first] ||
     (links[first].first != start && links[first].second != start)) {
-                    continue; // Link already used or does not start from this terminal
+                    continue;
                 }
                 CCircuitTrace path;
                 path.Name(DImplementation->DName);
@@ -311,7 +313,7 @@ bool CCircuitNet::SimplifyTraces() {
                     path.AddEdge({locations[current], locations[link]});
                     current = link;
                     if (isTerminal(current)) {
-                        break; // Reached another terminal
+                        break;
                     }
                     bool foundNext = false;
                     for (std::size_t k = 0; k < links.size(); ++k) {
@@ -338,6 +340,6 @@ bool CCircuitNet::SimplifyTraces() {
                 }
             }
             DImplementation->DTraces = std::move(simplified);
-        
-            return !DImplementation->DTraces.empty(); // Return true if any traces were simplified
+
+            return !DImplementation->DTraces.empty();
         }

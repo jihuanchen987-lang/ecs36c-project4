@@ -6,7 +6,7 @@
 #include <limits>
 
 struct CMyImplGridGraph::SImplementation{
-    // N, NE, E, SE, S, SW, W, NW
+    // Direction order: N, NE, E, SE, S, SW, W, NW.
     constexpr static int DirectionX[8] = { 0,  1, 1, 1, 0, -1, -1, -1};
     constexpr static int DirectionY[8] = {-1, -1, 0, 1, 1,  1,  0, -1};
 
@@ -14,8 +14,8 @@ struct CMyImplGridGraph::SImplementation{
     TGridCoordinate DHeight;
     SGridConnectionPattern DPattern;
     std::vector<TVertexTag> DTags;
-    std::vector<TGridVertexConnectionMask> DOverrideMasks;  // per vertex mask
-    std::vector<bool> DHasOverride;                         // use mask instead of pattern
+    std::vector<TGridVertexConnectionMask> DOverrideMasks;
+    std::vector<bool> DHasOverride;
 
     SImplementation(TGridCoordinate width, TGridCoordinate height, const SGridConnectionPattern &pattern){
         DWidth = width;
@@ -31,7 +31,7 @@ struct CMyImplGridGraph::SImplementation{
         return id < DTags.size();
     }
 
-    // id = y * width + x
+    // Row-major vertex numbering: id = y * width + x.
     TVertexID LocationToID(TGridCoordinate x, TGridCoordinate y) const{
         if(x < DWidth && y < DHeight){
             return y * DWidth + x;
@@ -39,13 +39,12 @@ struct CMyImplGridGraph::SImplementation{
         return VertexIDInvalid;
     }
 
-    // Neighbor in that direction (mask already checked the boundary)
     TVertexID Step(TVertexID id, std::size_t direction) const{
         long long Offset = DirectionX[direction] + DirectionY[direction] * static_cast<long long>(DWidth);
         return static_cast<TVertexID>(static_cast<long long>(id) + Offset);
     }
 
-    // Directions that stay inside the grid
+    // Remove directions that would leave the grid.
     TGridVertexConnectionMask BoundaryMask(TGridCoordinate x, TGridCoordinate y) const{
         TGridVertexConnectionMask Mask = GridVertexConnectionAll;
         if(x == 0){
@@ -63,7 +62,6 @@ struct CMyImplGridGraph::SImplementation{
         return Mask;
     }
 
-    // Pattern mask by row/column parity
     TGridVertexConnectionMask PatternMask(TGridCoordinate x, TGridCoordinate y) const{
         bool EvenColumn = x % 2 == 0;
         bool EvenRow = y % 2 == 0;
@@ -73,6 +71,7 @@ struct CMyImplGridGraph::SImplementation{
         return EvenColumn ? DPattern.DOddRowEvenColumn : DPattern.DOddRowOddColumn;
     }
 
+    // A per-vertex override takes precedence over the parity pattern.
     TGridVertexConnectionMask EffectiveMask(TVertexID id, TGridCoordinate x, TGridCoordinate y) const{
         auto Mask = DHasOverride[id] ? DOverrideMasks[id] : PatternMask(x,y);
         return Mask & BoundaryMask(x,y);
@@ -85,7 +84,6 @@ struct CMyImplGridGraph::SImplementation{
         return EffectiveMask(id, id % DWidth, id / DWidth);
     }
 
-    // Direction from src to dest, 8 if not next to each other
     std::size_t DirectionBetween(TVertexID src, TVertexID dest) const{
         long long DX = static_cast<long long>(dest % DWidth) - static_cast<long long>(src % DWidth);
         long long DY = static_cast<long long>(dest / DWidth) - static_cast<long long>(src / DWidth);
@@ -97,7 +95,6 @@ struct CMyImplGridGraph::SImplementation{
         return 8;
     }
 
-    // straight = 1, diagonal = sqrt(2)
     static double DirectionWeight(std::size_t direction){
         return (direction % 2) ? std::sqrt(2.0) : 1.0;
     }
@@ -187,7 +184,6 @@ struct CMyImplGridGraph::SImplementation{
         }
     }
 
-    // Returns false if stopped
     bool DepthFirstSearchInternal(TVertexID id, TVertexID parent, std::size_t depth, std::vector<bool> &visited, const TTraversalFunction &callback) const noexcept{
         visited[id] = true;
         auto Control = callback(id,parent,depth,std::numeric_limits<double>::quiet_NaN());
@@ -215,7 +211,7 @@ struct CMyImplGridGraph::SImplementation{
         }
     }
 
-    // Dijkstra, neighbor id = id + offset of the direction
+    // Dijkstra uses weight 1 for axial steps and sqrt(2) for diagonals.
     bool BreadthFirstSearchWeighted(TVertexID start, const TTraversalFunction &callback) const noexcept{
         if(!VertexIDIsValid(start)){
             return false;
@@ -255,7 +251,7 @@ struct CMyImplGridGraph::SImplementation{
                 if(Visited[Next]){
                     continue;
                 }
-                // odd directions are diagonals
+
                 auto NewDistance = Distance[Current] + ((Direction & 1) ? DiagonalWeight : 1.0);
                 if(NewDistance < Distance[Next]){
                     Distance[Next] = NewDistance;
@@ -296,7 +292,7 @@ struct CMyImplGridGraph::SImplementation{
         return false;
     }
 
-    // Go back to the pattern
+    // Clearing an override restores the pattern; it does not disconnect the vertex.
     bool ClearVertexConnectionMask(TVertexID id) noexcept{
         if(VertexIDIsValid(id)){
             DOverrideMasks[id] = GridVertexConnectionNone;
